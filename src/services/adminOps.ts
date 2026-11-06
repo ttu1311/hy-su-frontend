@@ -1,8 +1,11 @@
 /**
  * Các thao tác quản trị viết thành hàm "thuần": nhận danh sách cũ, trả danh sách MỚI,
  * không đọc/ghi localStorage → dễ test. Lớp api lo phần đọc/ghi.
+ *
+ * Các hàm ẩn/hiện, xoá, kiểm tra slug dùng CHUNG cho dịch vụ và album (và loại dữ liệu sau này):
+ * chỉ cần phần tử có `id` (và `visible` / `slug` tuỳ hàm) – nhờ kiểu "generic" <T extends …>.
  */
-import type { Inquiry, InquiryStatus, Service } from '../types'
+import type { Inquiry, InquiryStatus } from '../types'
 import { ApiError } from './mockUtils'
 
 export const INQUIRY_STATUSES: InquiryStatus[] = ['new', 'contacted', 'closed']
@@ -32,27 +35,41 @@ export function countInquiriesByStatus(inquiries: Inquiry[]): Record<InquiryStat
   return counts
 }
 
-/** Ẩn/hiện một dịch vụ */
-export function setServiceVisibility(
-  services: Service[],
+// ---------- Dùng chung cho dịch vụ, album… ----------
+
+function assertExists(items: { id: string }[], id: string, label: string): void {
+  if (!items.some((item) => item.id === id)) throw new ApiError(`Không tìm thấy ${label}.`)
+}
+
+/** Ẩn/hiện một phần tử; ghi lại thời điểm cập nhật */
+export function setVisibility<T extends { id: string; visible: boolean; updatedAt?: string }>(
+  items: T[],
   id: string,
   visible: boolean,
-  now: Date = new Date(),
-): Service[] {
-  if (!services.some((s) => s.id === id)) throw new ApiError('Không tìm thấy dịch vụ.')
-  return services.map((service) =>
-    service.id === id ? { ...service, visible, updatedAt: now.toISOString() } : service,
+  { label = 'mục này', now = new Date() }: { label?: string; now?: Date } = {},
+): T[] {
+  assertExists(items, id, label)
+  return items.map((item) =>
+    item.id === id ? { ...item, visible, updatedAt: now.toISOString() } : item,
   )
 }
 
-/** Đường dẫn (slug) không được trùng với dịch vụ khác (trừ chính nó khi đang sửa) */
-export function assertSlugAvailable(services: Service[], slug: string, exceptId?: string): void {
-  if (services.some((s) => s.slug === slug && s.id !== exceptId)) {
-    throw new ApiError('Đường dẫn này đã dùng cho dịch vụ khác.', 'SLUG_TAKEN')
-  }
+export function removeById<T extends { id: string }>(
+  items: T[],
+  id: string,
+  label = 'mục này',
+): T[] {
+  assertExists(items, id, label)
+  return items.filter((item) => item.id !== id)
 }
 
-export function removeService(services: Service[], id: string): Service[] {
-  if (!services.some((s) => s.id === id)) throw new ApiError('Không tìm thấy dịch vụ.')
-  return services.filter((service) => service.id !== id)
+/** Đường dẫn (slug) không được trùng với phần tử khác (trừ chính nó khi đang sửa) */
+export function assertSlugAvailable(
+  items: { id: string; slug: string }[],
+  slug: string,
+  exceptId?: string,
+): void {
+  if (items.some((item) => item.slug === slug && item.id !== exceptId)) {
+    throw new ApiError('Đường dẫn này đã được dùng, hãy chọn đường dẫn khác.', 'SLUG_TAKEN')
+  }
 }

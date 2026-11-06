@@ -92,6 +92,13 @@ function AlbumDetailContent({ detail }: { detail: AlbumDetail }) {
       </PageHeader>
 
       <div className="container-page py-10">
+        {album.description && (
+          <div className="mb-8 max-w-3xl space-y-3 leading-relaxed">
+            {album.description.split(/\n{2,}/).map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        )}
         {album.images.length === 0 ? (
           <EmptyState title="Album chưa có ảnh" />
         ) : (

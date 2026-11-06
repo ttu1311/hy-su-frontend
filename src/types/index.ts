@@ -88,15 +88,23 @@ export interface Album {
   id: string
   slug: string
   title: string
+  /** Danh mục dịch vụ liên quan (để gợi ý "Xem dịch vụ …") */
   categoryId?: string
+  /** Ảnh bìa – luôn là ảnh đầu tiên trong `images` (api tự đặt khi lưu) */
   coverImage: string
   images: ImageAsset[]
   /** "Cầu Giấy, Hà Nội" */
   location?: string
+  /** Thời gian diễn ra: 'YYYY-MM' (dữ liệu mẫu cũ có thể là 'YYYY-MM-DD') */
   eventDate?: string
+  description?: string
   visible: boolean
   createdAt: string
+  updatedAt?: string
 }
+
+/** Dữ liệu gửi cho api khi thêm/sửa album (id, ngày tạo/sửa, ảnh bìa do api tự đặt) */
+export type AlbumInput = Omit<Album, 'id' | 'createdAt' | 'updatedAt' | 'coverImage'>
 
 /** Cảm nhận của khách – do chủ doanh nghiệp chọn lọc; có thể gắn với một dịch vụ */
 export interface Testimonial {
@@ -248,6 +256,8 @@ export interface DashboardStats {
   totalInquiries: number
   /** Vài yêu cầu "mới" gần nhất */
   latestNewInquiries: Inquiry[]
-  /** true = dữ liệu dịch vụ đã bị quản trị sửa (khác dữ liệu mẫu) */
-  servicesModified: boolean
+  visibleAlbums: number
+  hiddenAlbums: number
+  /** true = dịch vụ hoặc album đã bị quản trị sửa (khác dữ liệu mẫu) */
+  demoDataModified: boolean
 }

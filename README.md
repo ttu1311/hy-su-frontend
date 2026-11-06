@@ -104,7 +104,7 @@ Vào `/quan-tri`. Khi chạy `npm run dev`, trang đăng nhập hiện sẵn tà
 >
 > Khi làm backend: server kiểm tra mật khẩu (đã băm), cấp cookie phiên `HttpOnly`, và **kiểm tra phiên ở mọi API quản trị** (từ chối bằng HTTP 401). Phía frontend chỉ dùng phiên để quyết định hiện trang nào.
 
-Muốn bỏ hết dữ liệu thử: DevTools → Application → Local Storage → xoá các khoá bắt đầu bằng `hysu.v1.`. Hoặc trong Tổng quan bấm **Khôi phục dịch vụ mẫu** (chỉ áp dụng cho dịch vụ).
+Muốn bỏ hết dữ liệu thử: DevTools → Application → Local Storage → xoá các khoá bắt đầu bằng `hysu.v1.`. Hoặc trong Tổng quan bấm **Khôi phục dữ liệu mẫu** (đưa dịch vụ và album về dữ liệu mẫu; yêu cầu tư vấn giữ nguyên).
 
 ## Cấu trúc thư mục
 
@@ -125,7 +125,10 @@ src/
 ├─ components/
 │  ├─ layout/            # MainLayout, Header, MobileMenu, Footer, FloatingContact
 │  ├─ ui/                # Dùng chung: Skeleton, EmptyState, ErrorState, RatingStars...
-│  ├─ admin/             # DashboardLayout và các mảnh giao diện quản trị
+│  ├─ admin/             # DashboardLayout, ContentListManager, AdminEditorPage…
+│  │  ├─ form/           # Dùng chung cho form dịch vụ + album: AdminEditorForm, SlugField, ImageUploader…
+│  │  ├─ service-form/   # Riêng dịch vụ: ServiceForm, PriceEditor, gói giá
+│  │  └─ album-form/     # Riêng album: AlbumForm
 │  ├─ auth/              # AuthProvider, RequireAuth (chặn route)
 │  ├─ album/             # AlbumCard, PhotoGrid
 │  ├─ business/          # ContactInfo, BusinessStats (lấy từ business.ts)
@@ -159,5 +162,5 @@ Font: **Playfair Display** cho tiêu đề và **Be Vietnam Pro** cho nội dung
 - [x] **Phase 6:** form tư vấn (react-hook-form + zod), điền sẵn dịch vụ/gói từ URL, lưu yêu cầu vào localStorage, màn hình cảm ơn
 - [x] **Phase 7a:** khu quản trị phần 1 – đăng nhập demo, chặn route, tổng quan, ẩn/hiện/xoá dịch vụ, quản lý yêu cầu tư vấn
 - [x] **Phase 7b:** form thêm/sửa dịch vụ: giá 5 kiểu (gói thêm/xoá/sắp xếp), upload ảnh có nén, cảnh báo rời trang khi chưa lưu
-- [ ] **Phase 8:** quản lý album
+- [x] **Phase 8:** quản lý album (thêm/sửa/ẩn/xoá) – dùng chung khung form, ô slug, ô ảnh, danh sách với phần dịch vụ
 - [ ] **Phase 9:** hoàn thiện, deploy

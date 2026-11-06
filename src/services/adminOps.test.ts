@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import type { Inquiry, InquiryStatus, Service } from '../types'
+import type { Album, Inquiry, InquiryStatus, Service } from '../types'
 import {
   assertSlugAvailable,
   changeInquiryStatus,
   countInquiriesByStatus,
-  removeService,
-  setServiceVisibility,
+  removeById,
+  setVisibility,
 } from './adminOps'
 
 function makeInquiry(id: string, status: InquiryStatus = 'new'): Inquiry {
@@ -67,18 +67,20 @@ describe('ẩn/hiện, xoá dịch vụ', () => {
   ] as Service[]
 
   it('ẩn một dịch vụ', () => {
-    const next = setServiceVisibility(services, 's1', false, now)
+    const next = setVisibility(services, 's1', false, { now })
     expect(next.map((s) => s.visible)).toEqual([false, true])
     expect(next[0]?.updatedAt).toBe(now.toISOString())
   })
 
   it('xoá một dịch vụ', () => {
-    expect(removeService(services, 's2').map((s) => s.id)).toEqual(['s1'])
+    expect(removeById(services, 's2').map((s) => s.id)).toEqual(['s1'])
   })
 
   it('báo lỗi khi id không tồn tại', () => {
-    expect(() => setServiceVisibility(services, 'x', false)).toThrow()
-    expect(() => removeService(services, 'x')).toThrow()
+    expect(() => setVisibility(services, 'x', false, { label: 'dịch vụ' })).toThrow(
+      'Không tìm thấy dịch vụ.',
+    )
+    expect(() => removeById(services, 'x')).toThrow()
   })
 })
 
@@ -89,12 +91,26 @@ describe('assertSlugAvailable', () => {
   ] as Service[]
 
   it('slug trùng dịch vụ khác → lỗi', () => {
-    expect(() => assertSlugAvailable(services, 'trap-le')).toThrow('đã dùng')
-    expect(() => assertSlugAvailable(services, 'trap-le', 's1')).toThrow('đã dùng')
+    expect(() => assertSlugAvailable(services, 'trap-le')).toThrow('đã được dùng')
+    expect(() => assertSlugAvailable(services, 'trap-le', 's1')).toThrow('đã được dùng')
   })
 
   it('slug mới, hoặc giữ nguyên slug của chính nó khi sửa → được', () => {
     expect(() => assertSlugAvailable(services, 'xe-cuoi')).not.toThrow()
     expect(() => assertSlugAvailable(services, 'cong-hoa', 's1')).not.toThrow()
+  })
+})
+
+describe('cùng các hàm đó dùng cho album', () => {
+  const albums = [
+    { id: 'a1', slug: 'le-an-hoi', visible: true },
+    { id: 'a2', slug: 'tiec-cuoi', visible: true },
+  ] as Album[]
+
+  it('ẩn album, xoá album, kiểm tra slug album', () => {
+    expect(setVisibility(albums, 'a2', false, { now }).map((a) => a.visible)).toEqual([true, false])
+    expect(removeById(albums, 'a1', 'album').map((a) => a.id)).toEqual(['a2'])
+    expect(() => removeById(albums, 'zz', 'album')).toThrow('Không tìm thấy album.')
+    expect(() => assertSlugAvailable(albums, 'tiec-cuoi', 'a1')).toThrow('đã được dùng')
   })
 })

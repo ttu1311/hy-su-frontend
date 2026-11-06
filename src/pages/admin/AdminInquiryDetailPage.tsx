@@ -1,7 +1,8 @@
 import clsx from 'clsx'
-import { ArrowLeft, Check } from 'lucide-react'
+import { Check } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
-import { Link, useParams } from 'react-router'
+import { useParams } from 'react-router'
+import { AdminBackLink } from '../../components/admin/AdminBackLink'
 import { AdminPageHeader } from '../../components/admin/AdminPageHeader'
 import { CustomerContactButtons } from '../../components/admin/CustomerContactButtons'
 import { InquiryStatusBadge } from '../../components/admin/InquiryStatusBadge'
@@ -15,15 +16,7 @@ import { adminApi } from '../../services/api'
 import type { Inquiry, InquiryStatus } from '../../types'
 import { formatDateTime, formatFullDate } from '../../utils/formatDate'
 
-const BACK_LINK = (
-  <Link
-    to="/quan-tri/yeu-cau"
-    className="text-muted hover:text-primary mb-4 inline-flex min-h-10 items-center gap-1.5 text-sm"
-  >
-    <ArrowLeft className="size-4" aria-hidden="true" />
-    Tất cả yêu cầu
-  </Link>
-)
+const BACK_LINK = <AdminBackLink to="/quan-tri/yeu-cau" label="Tất cả yêu cầu" />
 
 /** /quan-tri/yeu-cau/:inquiryId */
 export function AdminInquiryDetailPage() {

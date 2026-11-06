@@ -4,13 +4,16 @@ import { useRef, useState, type DragEvent, type ReactNode } from 'react'
 import { useFieldArray, useFormContext, useWatch } from 'react-hook-form'
 import { adminApi } from '../../../services/api'
 import { compressImage, estimateDataUrlBytes, formatBytes } from '../../../utils/imageCompression'
-import { MAX_IMAGES, type ServiceFormValues } from '../../../validation/serviceSchema'
+import { MAX_IMAGES, type TitleSlugImagesForm } from '../../../validation/sharedSchemas'
 import { Input } from '../../ui/form/controls'
 import { FieldError, FormField } from '../../ui/form/FormField'
 
 /**
+ * DÙNG CHUNG cho form dịch vụ và form album: chỉ cần form có ô `title` và mảng `images`
+ * (kiểu TitleSlugImagesForm) – không phụ thuộc phần còn lại của form.
+ *
  * Chọn ảnh (nhiều ảnh cùng lúc hoặc kéo-thả), nén từng ảnh rồi thêm vào form.
- * Ảnh đầu tiên là ẢNH BÌA (hiện trên thẻ dịch vụ). Danh sách ảnh dùng useFieldArray
+ * Ảnh đầu tiên là ẢNH BÌA (hiện trên thẻ dịch vụ/album). Danh sách ảnh dùng useFieldArray
  * giống danh sách gói giá: append (thêm), remove (xoá), move (đổi chỗ / đặt làm bìa).
  */
 export function ImageUploader() {
@@ -19,7 +22,7 @@ export function ImageUploader() {
     register,
     getValues,
     formState: { errors },
-  } = useFormContext<ServiceFormValues>()
+  } = useFormContext<TitleSlugImagesForm>()
   const { fields, append, remove, move } = useFieldArray({ control, name: 'images' })
   const images = useWatch({ control, name: 'images' })
 
@@ -52,7 +55,7 @@ export function ImageUploader() {
       )
     }
 
-    const title = getValues('title').trim() || 'Ảnh dịch vụ'
+    const title = getValues('title').trim() || 'Ảnh'
     let added = 0
     let processed = 0
     setNotice(null)

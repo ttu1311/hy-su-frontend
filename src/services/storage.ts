@@ -12,6 +12,7 @@ export const STORAGE_KEYS = {
   inquiries: `${PREFIX}inquiries`,
   /** Bảng dịch vụ sau khi quản trị sửa (chưa sửa lần nào thì không có khoá này) */
   services: `${PREFIX}services`,
+  albums: `${PREFIX}albums`,
   adminSession: `${PREFIX}adminSession`,
 } as const
 

@@ -2,7 +2,7 @@ import { z } from 'zod'
 import { PRICE_UNIT_LABELS } from '../constants/priceUnits'
 import type { PriceOption, PriceUnit, Service, ServiceInput } from '../types'
 import { parseMoney } from '../utils/money'
-import { SLUG_PATTERN } from '../utils/slugify'
+import { imagesSchema, slugSchema, titleSchema } from './sharedSchemas'
 
 /*
  * Form thêm/sửa dịch vụ.
@@ -15,7 +15,6 @@ import { SLUG_PATTERN } from '../utils/slugify'
 const PRICE_UNITS = Object.keys(PRICE_UNIT_LABELS) as [PriceUnit, ...PriceUnit[]]
 export const PRICE_TYPES = ['fixed', 'from', 'range', 'packages', 'contact'] as const
 export const MAX_PACKAGES = 6
-export const MAX_IMAGES = 8
 /** Giá tối đa hợp lý cho một dịch vụ cưới – chặn gõ nhầm thừa số 0 */
 const MAX_AMOUNT = 10_000_000_000
 
@@ -98,22 +97,8 @@ export const priceFormSchema = z
 
 export function createServiceFormSchema({ takenSlugs }: { takenSlugs: string[] }) {
   return z.object({
-    title: z
-      .string()
-      .trim()
-      .min(1, { message: 'Nhập tên dịch vụ.', abort: true })
-      .min(5, 'Tên dịch vụ quá ngắn.')
-      .max(120, 'Tên dịch vụ tối đa 120 ký tự.'),
-    slug: z
-      .string()
-      .trim()
-      .min(1, { message: 'Nhập đường dẫn.', abort: true })
-      .max(80, 'Đường dẫn tối đa 80 ký tự.')
-      .regex(
-        SLUG_PATTERN,
-        'Chỉ dùng chữ thường không dấu, số và dấu gạch ngang. VD: cong-hoa-tuoi.',
-      )
-      .refine((slug) => !takenSlugs.includes(slug), 'Đường dẫn này đã dùng cho dịch vụ khác.'),
+    title: titleSchema('tên dịch vụ'),
+    slug: slugSchema(takenSlugs),
     categoryId: z.string().min(1, 'Chọn danh mục.'),
     shortDescription: z
       .string()
@@ -129,19 +114,7 @@ export function createServiceFormSchema({ takenSlugs }: { takenSlugs: string[] }
     tagsText: z.string().max(300, 'Tối đa 300 ký tự.'),
     featured: z.boolean(),
     visible: z.boolean(),
-    images: z
-      .array(
-        z.object({
-          url: z.string().min(1),
-          alt: z
-            .string()
-            .trim()
-            .min(1, 'Nhập mô tả ảnh (cho người khiếm thị và Google).')
-            .max(150, 'Tối đa 150 ký tự.'),
-        }),
-      )
-      .min(1, 'Thêm ít nhất 1 ảnh.')
-      .max(MAX_IMAGES, `Tối đa ${MAX_IMAGES} ảnh.`),
+    images: imagesSchema,
     price: priceFormSchema,
   })
 }

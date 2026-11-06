@@ -39,3 +39,9 @@ export function AdminLoading() {
     </p>
   )
 }
+export const AdminAlbumsPage = lazy(() =>
+  import('./AdminAlbumsPage').then((m) => ({ default: m.AdminAlbumsPage })),
+)
+export const AdminAlbumEditorPage = lazy(() =>
+  import('./AdminAlbumEditorPage').then((m) => ({ default: m.AdminAlbumEditorPage })),
+)

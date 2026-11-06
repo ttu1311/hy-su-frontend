@@ -12,6 +12,8 @@ import { PriceListPage } from './pages/PriceListPage'
 import { ServiceDetailPage } from './pages/ServiceDetailPage'
 import { ServiceListPage } from './pages/ServiceListPage'
 import {
+  AdminAlbumEditorPage,
+  AdminAlbumsPage,
   AdminInquiriesPage,
   AdminInquiryDetailPage,
   AdminLoading,
@@ -68,6 +70,9 @@ export const router = createBrowserRouter(
         {/* Thêm mới và sửa dùng CHUNG một trang/form */}
         <Route path="dich-vu/moi" element={<AdminServiceEditorPage />} />
         <Route path="dich-vu/:serviceId/sua" element={<AdminServiceEditorPage />} />
+        <Route path="album" element={<AdminAlbumsPage />} />
+        <Route path="album/moi" element={<AdminAlbumEditorPage />} />
+        <Route path="album/:albumId/sua" element={<AdminAlbumEditorPage />} />
         <Route path="yeu-cau" element={<AdminInquiriesPage />} />
         <Route path="yeu-cau/:inquiryId" element={<AdminInquiryDetailPage />} />
         <Route path="*" element={<NotFoundPage />} />

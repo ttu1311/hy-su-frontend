@@ -1,8 +1,8 @@
-import clsx from 'clsx'
 import { CalendarHeart, ChevronRight } from 'lucide-react'
 import { Link, useSearchParams } from 'react-router'
 import { AdminPageHeader } from '../../components/admin/AdminPageHeader'
 import { CustomerContactButtons } from '../../components/admin/CustomerContactButtons'
+import { FilterTabs, type FilterTab } from '../../components/admin/FilterTabs'
 import { InquiryStatusBadge } from '../../components/admin/InquiryStatusBadge'
 import { LoadingRegion, Skeleton } from '../../components/ui/Skeleton'
 import { EmptyState, ErrorState } from '../../components/ui/StateMessages'
@@ -28,12 +28,13 @@ export function AdminInquiriesPage() {
   const counts = countInquiriesByStatus(all)
   const list = statusOption ? all.filter((i) => i.status === statusOption.value) : all
 
-  const tabs = [
-    { param: null, label: 'Tất cả', count: all.length },
+  const loaded = inquiries.status === 'success'
+  const tabs: FilterTab[] = [
+    { value: null, label: 'Tất cả', count: loaded ? all.length : undefined },
     ...INQUIRY_STATUS_OPTIONS.map((o) => ({
-      param: o.param,
+      value: o.param,
       label: o.label,
-      count: counts[o.value],
+      count: loaded ? counts[o.value] : undefined,
     })),
   ]
 
@@ -45,34 +46,14 @@ export function AdminInquiriesPage() {
         description="Khách gửi từ trang Tư vấn. Gọi lại rồi cập nhật trạng thái để không bỏ sót ai."
       />
 
-      <div role="group" aria-label="Lọc theo trạng thái" className="mb-5 flex flex-wrap gap-2">
-        {tabs.map((tab) => {
-          const active = (statusOption?.param ?? null) === tab.param
-          return (
-            <button
-              key={tab.label}
-              type="button"
-              aria-pressed={active}
-              onClick={() =>
-                setSearchParams(tab.param ? { [STATUS_PARAM]: tab.param } : {}, { replace: true })
-              }
-              className={clsx(
-                'inline-flex min-h-10 items-center gap-2 rounded-full border px-4 text-sm font-medium',
-                active
-                  ? 'bg-primary border-primary text-white'
-                  : 'border-line hover:border-primary bg-white',
-              )}
-            >
-              {tab.label}
-              {inquiries.status === 'success' && (
-                <span className={clsx('text-xs', active ? 'text-white/80' : 'text-muted')}>
-                  {tab.count}
-                </span>
-              )}
-            </button>
-          )
-        })}
-      </div>
+      <FilterTabs
+        label="Lọc theo trạng thái"
+        tabs={tabs}
+        active={statusOption?.param ?? null}
+        onChange={(value) =>
+          setSearchParams(value ? { [STATUS_PARAM]: value } : {}, { replace: true })
+        }
+      />
 
       {inquiries.status === 'loading' && (
         <LoadingRegion label="Đang tải yêu cầu…" className="space-y-3">

@@ -1,4 +1,12 @@
-import { ArrowRight, Eye, EyeOff, MessageSquareDot, MessagesSquare, RotateCcw } from 'lucide-react'
+import {
+  ArrowRight,
+  Eye,
+  EyeOff,
+  Images,
+  MessageSquareDot,
+  MessagesSquare,
+  RotateCcw,
+} from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import { AdminPageHeader } from '../../components/admin/AdminPageHeader'
@@ -25,8 +33,8 @@ export function AdminOverviewPage() {
   async function handleReset() {
     setResetting(true)
     try {
-      await adminApi.resetServices()
-      toast({ type: 'success', title: 'Đã khôi phục dịch vụ mẫu' })
+      await adminApi.resetDemoData()
+      toast({ type: 'success', title: 'Đã khôi phục dữ liệu mẫu' })
       setReloadKey((k) => k + 1)
     } catch (error) {
       toast({ type: 'error', title: 'Không khôi phục được', message: (error as Error).message })
@@ -47,7 +55,7 @@ export function AdminOverviewPage() {
       {stats.status === 'loading' && (
         <LoadingRegion
           label="Đang tải số liệu…"
-          className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
+          className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5"
         >
           {Array.from({ length: 4 }, (_, i) => (
             <Skeleton key={i} className="h-28 rounded-2xl" />
@@ -61,7 +69,7 @@ export function AdminOverviewPage() {
 
       {stats.status === 'success' && (
         <>
-          <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
             <StatCard
               icon={<MessageSquareDot className="size-5" />}
               label="Yêu cầu mới"
@@ -86,6 +94,12 @@ export function AdminOverviewPage() {
               label="Dịch vụ đang ẩn"
               value={stats.data.hiddenServices}
               to="/quan-tri/dich-vu?loc=dang-an"
+            />
+            <StatCard
+              icon={<Images className="size-5" />}
+              label="Album đang hiển thị"
+              value={stats.data.visibleAlbums}
+              to="/quan-tri/album"
             />
           </ul>
 
@@ -139,18 +153,18 @@ export function AdminOverviewPage() {
               Dữ liệu demo
             </h2>
             <p className="text-muted mt-1 text-sm">
-              {stats.data.servicesModified
-                ? 'Danh sách dịch vụ đã được chỉnh sửa (lưu trong trình duyệt này).'
-                : 'Đang dùng dữ liệu dịch vụ mẫu trong src/data/services.ts.'}
+              {stats.data.demoDataModified
+                ? 'Dịch vụ/album đã được chỉnh sửa (lưu trong trình duyệt này).'
+                : 'Đang dùng dữ liệu mẫu trong src/data (dịch vụ, album).'}
             </p>
             <button
               type="button"
               onClick={() => setConfirmReset(true)}
-              disabled={!stats.data.servicesModified}
+              disabled={!stats.data.demoDataModified}
               className="border-line hover:border-primary hover:text-primary mt-3 inline-flex min-h-10 items-center gap-2 rounded-full border bg-white px-4 text-sm font-medium disabled:opacity-50"
             >
               <RotateCcw className="size-4" aria-hidden="true" />
-              Khôi phục dịch vụ mẫu
+              Khôi phục dữ liệu mẫu
             </button>
           </section>
         </>
@@ -158,15 +172,15 @@ export function AdminOverviewPage() {
 
       <ConfirmDialog
         open={confirmReset}
-        title="Khôi phục dịch vụ mẫu?"
+        title="Khôi phục dữ liệu mẫu?"
         confirmLabel="Khôi phục"
         tone="danger"
         busy={resetting}
         onConfirm={handleReset}
         onCancel={() => setConfirmReset(false)}
       >
-        Mọi thay đổi ẩn/hiện/xoá dịch vụ sẽ mất, danh sách quay về dữ liệu mẫu ban đầu. Yêu cầu tư
-        vấn của khách không bị ảnh hưởng.
+        Mọi thay đổi thêm/sửa/ẩn/xoá dịch vụ và album sẽ mất, quay về dữ liệu mẫu ban đầu. Yêu cầu
+        tư vấn của khách không bị ảnh hưởng.
       </ConfirmDialog>
     </>
   )

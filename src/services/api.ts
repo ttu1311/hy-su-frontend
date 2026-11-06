@@ -1,13 +1,12 @@
 /**
  * CỔNG DUY NHẤT để lấy dữ liệu. Component không bao giờ import thẳng từ src/data.
  *
- * Hiện tại: dịch vụ đọc qua mockDb (dữ liệu mẫu, hoặc bản quản trị đã sửa trong localStorage);
- * danh mục, album, cảm nhận đọc thẳng dữ liệu mẫu trong src/data.
+ * Hiện tại: dịch vụ và album đọc qua mockDb (dữ liệu mẫu, hoặc bản quản trị đã sửa trong
+ * localStorage); danh mục, cảm nhận đọc thẳng dữ liệu mẫu trong src/data.
  * `api` dành cho trang công khai; `adminApi` (cuối file) dành cho khu quản trị.
  * Khi có backend: chỉ thay phần thân từng hàm bằng fetch('/api/...'),
  * giữ nguyên tên hàm và kiểu trả về → không phải sửa component nào.
  */
-import { albums } from '../data/albums'
 import { categories } from '../data/categories'
 import { DEMO_ADMIN_ACCOUNT } from '../data/adminAccount'
 import { testimonials } from '../data/testimonials'
@@ -15,6 +14,7 @@ import type {
   AdminSession,
   Album,
   AlbumDetail,
+  AlbumInput,
   CategorySummary,
   DashboardStats,
   Inquiry,
@@ -33,16 +33,15 @@ import {
   assertSlugAvailable,
   changeInquiryStatus,
   countInquiriesByStatus,
-  removeService,
-  setServiceVisibility,
+  removeById,
+  setVisibility,
 } from './adminOps'
 import { clearSession, createSession, readSession, saveSession, verifyCredentials } from './auth'
-import { readServices, resetServices, writeServices } from './mockDb'
+import { albumsTable, servicesTable, type Table } from './mockDb'
 import { ApiError, simulateRequest } from './mockUtils'
 import { filterAndSortServices, groupServicesByCategory, pickRelatedServices } from './serviceQuery'
 import {
   measureStorageUsage,
-  readJson,
   readList,
   STORAGE_KEYS,
   STORAGE_QUOTA_CHARS,
@@ -55,11 +54,16 @@ const categoryById = new Map(categories.map((c) => [c.id, c]))
 
 /** Khách chỉ thấy dịch vụ đang bật "hiển thị". Đọc lại mỗi lần → thấy ngay thay đổi của quản trị */
 function visibleServices(): Service[] {
-  return readServices().filter((s) => s.visible)
+  return servicesTable.read().filter((s) => s.visible)
+}
+
+/** Album mới tạo lên trước */
+function sortAlbums(list: Album[]): Album[] {
+  return list.sort((a, b) => b.createdAt.localeCompare(a.createdAt))
 }
 
 function visibleAlbums(): Album[] {
-  return albums.filter((a) => a.visible).sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  return sortAlbums(albumsTable.read().filter((a) => a.visible))
 }
 
 function toServiceSummary(service: Service): ServiceSummary {
@@ -206,19 +210,24 @@ function requireAdmin(): AdminSession {
   return session
 }
 
-/** Lưu bảng dịch vụ; bộ nhớ đầy thì đổi sang lời nhắn dành cho quản trị (kèm cách xử lý) */
-function saveServicesOrExplain(list: Service[]): void {
+/** Lưu một bảng; bộ nhớ đầy thì đổi sang lời nhắn dành cho quản trị (kèm cách xử lý) */
+function saveOrExplain<T>(table: Table<T>, list: T[]): void {
   try {
-    writeServices(list)
+    table.write(list)
   } catch (error) {
     if (error instanceof ApiError && error.code === 'QUOTA_EXCEEDED') {
       throw new ApiError(
-        'Bộ nhớ trình duyệt đã đầy nên chưa lưu được (đa số trình duyệt chỉ cho khoảng 5MB mỗi trang web). Hãy bớt số ảnh, hoặc xoá ảnh/dịch vụ cũ không dùng rồi lưu lại.',
+        'Bộ nhớ trình duyệt đã đầy nên chưa lưu được (đa số trình duyệt chỉ cho khoảng 5MB mỗi trang web). Hãy bớt số ảnh, hoặc xoá ảnh/dịch vụ/album cũ không dùng rồi lưu lại.',
         'QUOTA_EXCEEDED',
       )
     }
     throw error
   }
+}
+
+/** Id ngắn có tiền tố: 'svc-3d076763', 'alb-91af02c4' */
+function newId(prefix: string): string {
+  return `${prefix}-${crypto.randomUUID().slice(0, 8)}`
 }
 
 function readInquiries(): Inquiry[] {
@@ -252,16 +261,20 @@ export const adminApi = {
   getDashboardStats(): Promise<DashboardStats> {
     return simulateRequest(() => {
       requireAdmin()
-      const services = readServices()
+      const services = servicesTable.read()
+      const albums = albumsTable.read()
       const inquiries = readInquiries()
       const visible = services.filter((s) => s.visible).length
+      const visibleAlbumCount = albums.filter((a) => a.visible).length
       return {
         visibleServices: visible,
         hiddenServices: services.length - visible,
+        visibleAlbums: visibleAlbumCount,
+        hiddenAlbums: albums.length - visibleAlbumCount,
         inquiriesByStatus: countInquiriesByStatus(inquiries),
         totalInquiries: inquiries.length,
         latestNewInquiries: inquiries.filter((i) => i.status === 'new').slice(0, 5),
-        servicesModified: readJson(STORAGE_KEYS.services) !== null,
+        demoDataModified: servicesTable.isModified() || albumsTable.isModified(),
       }
     })
   },
@@ -271,7 +284,8 @@ export const adminApi = {
     return simulateRequest(() => {
       requireAdmin()
       const order = (s: Service) => categoryById.get(s.categoryId)?.order ?? 999
-      return readServices()
+      return servicesTable
+        .read()
         .sort((a, b) => order(a) - order(b) || a.title.localeCompare(b.title, 'vi'))
         .map(toServiceSummary)
     })
@@ -280,14 +294,14 @@ export const adminApi = {
   setServiceVisibility(id: string, visible: boolean): Promise<void> {
     return simulateRequest(() => {
       requireAdmin()
-      writeServices(setServiceVisibility(readServices(), id, visible))
+      servicesTable.write(setVisibility(servicesTable.read(), id, visible, { label: 'dịch vụ' }))
     })
   },
 
   deleteService(id: string): Promise<void> {
     return simulateRequest(() => {
       requireAdmin()
-      writeServices(removeService(readServices(), id))
+      servicesTable.write(removeById(servicesTable.read(), id, 'dịch vụ'))
     })
   },
 
@@ -295,7 +309,7 @@ export const adminApi = {
   getService(id: string): Promise<Service | null> {
     return simulateRequest(() => {
       requireAdmin()
-      return readServices().find((s) => s.id === id) ?? null
+      return servicesTable.read().find((s) => s.id === id) ?? null
     })
   },
 
@@ -303,16 +317,11 @@ export const adminApi = {
   createService(input: ServiceInput): Promise<Service> {
     return simulateRequest(() => {
       requireAdmin()
-      const services = readServices()
+      const services = servicesTable.read()
       assertSlugAvailable(services, input.slug)
       const now = new Date().toISOString()
-      const service: Service = {
-        ...input,
-        id: `svc-${crypto.randomUUID().slice(0, 8)}`,
-        createdAt: now,
-        updatedAt: now,
-      }
-      saveServicesOrExplain([service, ...services])
+      const service: Service = { ...input, id: newId('svc'), createdAt: now, updatedAt: now }
+      saveOrExplain(servicesTable, [service, ...services])
       return service
     })
   },
@@ -321,12 +330,15 @@ export const adminApi = {
   updateService(id: string, input: ServiceInput): Promise<Service> {
     return simulateRequest(() => {
       requireAdmin()
-      const services = readServices()
+      const services = servicesTable.read()
       const existing = services.find((s) => s.id === id)
       if (!existing) throw new ApiError('Không tìm thấy dịch vụ (có thể đã bị xoá).')
       assertSlugAvailable(services, input.slug, id)
       const updated: Service = { ...existing, ...input, updatedAt: new Date().toISOString() }
-      saveServicesOrExplain(services.map((s) => (s.id === id ? updated : s)))
+      saveOrExplain(
+        servicesTable,
+        services.map((s) => (s.id === id ? updated : s)),
+      )
       return updated
     })
   },
@@ -336,11 +348,82 @@ export const adminApi = {
     return { usedChars: measureStorageUsage(), quotaChars: STORAGE_QUOTA_CHARS }
   },
 
-  /** Xoá mọi thay đổi dịch vụ của quản trị, quay về dữ liệu mẫu trong src/data */
-  resetServices(): Promise<void> {
+  // ----- Album -----
+
+  /** Tất cả album, KỂ CẢ đang ẩn; mới tạo lên trước */
+  listAlbums(): Promise<Album[]> {
     return simulateRequest(() => {
       requireAdmin()
-      resetServices()
+      return sortAlbums(albumsTable.read())
+    })
+  },
+
+  getAlbum(id: string): Promise<Album | null> {
+    return simulateRequest(() => {
+      requireAdmin()
+      return albumsTable.read().find((a) => a.id === id) ?? null
+    })
+  },
+
+  createAlbum(input: AlbumInput): Promise<Album> {
+    return simulateRequest(() => {
+      requireAdmin()
+      const albums = albumsTable.read()
+      assertSlugAvailable(albums, input.slug)
+      const now = new Date().toISOString()
+      const album: Album = {
+        ...input,
+        coverImage: input.images[0]?.url ?? '', // ảnh bìa = ảnh đầu tiên
+        id: newId('alb'),
+        createdAt: now,
+        updatedAt: now,
+      }
+      saveOrExplain(albumsTable, [album, ...albums])
+      return album
+    })
+  },
+
+  updateAlbum(id: string, input: AlbumInput): Promise<Album> {
+    return simulateRequest(() => {
+      requireAdmin()
+      const albums = albumsTable.read()
+      const existing = albums.find((a) => a.id === id)
+      if (!existing) throw new ApiError('Không tìm thấy album (có thể đã bị xoá).')
+      assertSlugAvailable(albums, input.slug, id)
+      const updated: Album = {
+        ...existing,
+        ...input,
+        coverImage: input.images[0]?.url ?? existing.coverImage,
+        updatedAt: new Date().toISOString(),
+      }
+      saveOrExplain(
+        albumsTable,
+        albums.map((a) => (a.id === id ? updated : a)),
+      )
+      return updated
+    })
+  },
+
+  setAlbumVisibility(id: string, visible: boolean): Promise<void> {
+    return simulateRequest(() => {
+      requireAdmin()
+      albumsTable.write(setVisibility(albumsTable.read(), id, visible, { label: 'album' }))
+    })
+  },
+
+  deleteAlbum(id: string): Promise<void> {
+    return simulateRequest(() => {
+      requireAdmin()
+      albumsTable.write(removeById(albumsTable.read(), id, 'album'))
+    })
+  },
+
+  /** Xoá mọi thay đổi dịch vụ + album của quản trị, quay về dữ liệu mẫu trong src/data */
+  resetDemoData(): Promise<void> {
+    return simulateRequest(() => {
+      requireAdmin()
+      servicesTable.reset()
+      albumsTable.reset()
     })
   },
 

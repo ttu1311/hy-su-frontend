@@ -1,5 +1,13 @@
 import clsx from 'clsx'
-import { ExternalLink, LayoutDashboard, LogOut, Menu, MessagesSquare, Store } from 'lucide-react'
+import {
+  ExternalLink,
+  Images,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  MessagesSquare,
+  Store,
+} from 'lucide-react'
 import { Suspense, useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router'
 import { BUSINESS } from '../../constants/business'
@@ -10,6 +18,7 @@ import { Logo } from '../ui/Logo'
 const ADMIN_NAV = [
   { to: '/quan-tri', label: 'Tổng quan', icon: LayoutDashboard, end: true },
   { to: '/quan-tri/dich-vu', label: 'Dịch vụ', icon: Store, end: false },
+  { to: '/quan-tri/album', label: 'Album', icon: Images, end: false },
   { to: '/quan-tri/yeu-cau', label: 'Yêu cầu tư vấn', icon: MessagesSquare, end: false },
 ]
 
