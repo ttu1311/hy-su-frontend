@@ -6,15 +6,15 @@ Website giới thiệu dịch vụ của **một** đơn vị cưới hỏi tr�
 
 ## Thay bằng thông tin thật
 
-| Muốn sửa                                                               | Sửa file                      |
-| ---------------------------------------------------------------------- | ----------------------------- |
-| Tên, hotline, Zalo, địa chỉ, giờ làm việc, giới thiệu, khu vực phục vụ | `src/constants/business.ts`   |
-| Menu                                                                   | `src/constants/navigation.ts` |
-| Danh mục                                                               | `src/data/categories.ts`      |
-| Dịch vụ và giá                                                         | `src/data/services.ts`        |
-| Album                                                                  | `src/data/albums.ts`          |
-| Cảm nhận khách hàng                                                    | `src/data/testimonials.ts`    |
-| Lý do chọn chúng tôi                                                   | `src/constants/whyUs.ts`      |
+| Muốn sửa                                                                                       | Sửa file                      |
+| ---------------------------------------------------------------------------------------------- | ----------------------------- |
+| Tên, hotline, Zalo, địa chỉ, giờ làm việc, giới thiệu, số liệu, khu vực phục vụ, ảnh trang trí | `src/constants/business.ts`   |
+| Menu                                                                                           | `src/constants/navigation.ts` |
+| Danh mục                                                                                       | `src/data/categories.ts`      |
+| Dịch vụ và giá                                                                                 | `src/data/services.ts`        |
+| Album                                                                                          | `src/data/albums.ts`          |
+| Cảm nhận khách hàng                                                                            | `src/data/testimonials.ts`    |
+| Lý do chọn chúng tôi                                                                           | `src/constants/whyUs.ts`      |
 
 Ảnh hiện lấy từ picsum.photos (ảnh ngẫu nhiên, không phải ảnh cưới). Ảnh thật đặt trong `public/images/` rồi thay đường dẫn trong các file trên.
 
@@ -108,6 +108,8 @@ src/
 ├─ components/
 │  ├─ layout/            # MainLayout, Header, MobileMenu, Footer, FloatingContact
 │  ├─ ui/                # Dùng chung: Skeleton, EmptyState, ErrorState, RatingStars...
+│  ├─ album/             # AlbumCard, PhotoGrid
+│  ├─ business/          # ContactInfo, BusinessStats (lấy từ business.ts)
 │  ├─ service/           # PriceDisplay, ServiceCard, ImageGallery, PricePackages, bộ lọc…
 │  └─ home/              # 8 section của trang chủ
 └─ pages/                # Mỗi file là một trang
@@ -134,7 +136,7 @@ Font: **Playfair Display** cho tiêu đề và **Be Vietnam Pro** cho nội dung
 - [x] **Phase 2 – Dọn dẹp:** chuyển từ "sàn nhiều nhà cung cấp" sang web của một doanh nghiệp; thông tin doanh nghiệp gom vào một file; dữ liệu demo 10 danh mục / 30 dịch vụ
 - [x] **Phase 3:** danh sách dịch vụ: lọc theo danh mục, khoảng giá, từ khoá (không dấu); sắp xếp; "Xem thêm"; bộ lọc nằm trên URL; Vitest
 - [x] **Phase 4:** chi tiết dịch vụ: thư viện ảnh + lightbox (←/→/Esc, vuốt), bảng các gói, cảm nhận khách, dịch vụ liên quan, thanh liên hệ trên điện thoại, 404
-- [ ] **Phase 5:** bảng giá, giới thiệu, album
+- [x] **Phase 5:** bảng giá (tính từ dữ liệu dịch vụ), album + chi tiết album (lightbox), trang giới thiệu
 - [ ] **Phase 6:** form tư vấn
 - [ ] **Phase 7–8:** khu quản trị (dịch vụ, ảnh, album, yêu cầu tư vấn)
 - [ ] **Phase 9:** hoàn thiện, deploy

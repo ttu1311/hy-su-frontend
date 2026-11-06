@@ -2,13 +2,8 @@ import { LayoutGrid, Search } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { BUSINESS, YEARS_OF_EXPERIENCE } from '../../constants/business'
-import { picsum } from '../../data/images'
 import { useAsync } from '../../hooks/useAsync'
 import { api } from '../../services/api'
-
-// Ảnh nền hero – đặt ở đây vì là ảnh trang trí của giao diện, không phải dữ liệu
-const HERO_IMAGE = picsum('hero', 1920, 1080)
-const HERO_IMAGE_MOBILE = picsum('hero', 900, 1200)
 
 export function HeroSearch() {
   const navigate = useNavigate()
@@ -28,9 +23,9 @@ export function HeroSearch() {
     <section aria-labelledby="hero-title" className="relative isolate overflow-hidden">
       {/* <picture>: điện thoại tải ảnh dọc nhỏ, máy tính tải ảnh ngang lớn */}
       <picture>
-        <source media="(min-width: 768px)" srcSet={HERO_IMAGE} />
+        <source media="(min-width: 768px)" srcSet={BUSINESS.images.hero} />
         <img
-          src={HERO_IMAGE_MOBILE}
+          src={BUSINESS.images.heroMobile}
           alt=""
           fetchPriority="high"
           className="bg-ink absolute inset-0 -z-20 size-full object-cover"

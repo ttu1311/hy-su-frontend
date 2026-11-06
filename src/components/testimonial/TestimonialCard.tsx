@@ -1,6 +1,6 @@
 import { Quote } from 'lucide-react'
 import type { Testimonial } from '../../types'
-import { formatDate } from '../../utils/formatDate'
+import { formatMonthYear } from '../../utils/formatMonthYear'
 import { Monogram } from '../ui/Monogram'
 import { RatingStars } from '../ui/RatingStars'
 
@@ -16,7 +16,7 @@ export function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
         <span>
           <span className="block font-semibold">{testimonial.coupleName}</span>
           <span className="text-muted block text-sm">
-            {testimonial.location} · Cưới {formatDate(testimonial.weddingDate)}
+            {testimonial.location} · Cưới {formatMonthYear(testimonial.weddingDate)}
           </span>
         </span>
       </figcaption>

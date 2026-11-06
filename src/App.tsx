@@ -1,8 +1,12 @@
 import { Route, Routes } from 'react-router'
 import { MainLayout } from './components/layout/MainLayout'
+import { AboutPage } from './pages/AboutPage'
+import { AlbumDetailPage } from './pages/AlbumDetailPage'
+import { AlbumListPage } from './pages/AlbumListPage'
 import { HomePage } from './pages/HomePage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { PlaceholderPage } from './pages/PlaceholderPage'
+import { PriceListPage } from './pages/PriceListPage'
 import { ServiceDetailPage } from './pages/ServiceDetailPage'
 import { ServiceListPage } from './pages/ServiceListPage'
 
@@ -19,10 +23,10 @@ export default function App() {
         <Route path="dich-vu" element={<ServiceListPage />} />
         <Route path="dich-vu/:serviceSlug" element={<ServiceDetailPage />} />
         <Route path="danh-muc/:categorySlug" element={<ServiceListPage />} />
-        <Route path="bang-gia" element={<PlaceholderPage title="Bảng giá" />} />
-        <Route path="album" element={<PlaceholderPage title="Album" />} />
-        <Route path="album/:albumSlug" element={<PlaceholderPage title="Chi tiết album" />} />
-        <Route path="gioi-thieu" element={<PlaceholderPage title="Giới thiệu" />} />
+        <Route path="bang-gia" element={<PriceListPage />} />
+        <Route path="album" element={<AlbumListPage />} />
+        <Route path="album/:albumSlug" element={<AlbumDetailPage />} />
+        <Route path="gioi-thieu" element={<AboutPage />} />
         <Route path="tu-van" element={<PlaceholderPage title="Tư vấn & liên hệ" />} />
         <Route path="quan-tri/*" element={<PlaceholderPage title="Quản trị" />} />
         <Route path="*" element={<NotFoundPage />} />

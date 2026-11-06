@@ -1,9 +1,7 @@
 import clsx from 'clsx'
-import { Images, MapPin } from 'lucide-react'
-import { Link } from 'react-router'
 import { useAsync } from '../../hooks/useAsync'
 import { api } from '../../services/api'
-import { ImageWithFallback } from '../ui/ImageWithFallback'
+import { AlbumCard } from '../album/AlbumCard'
 import { SectionHeading } from '../ui/SectionHeading'
 import { LoadingRegion, Skeleton } from '../ui/Skeleton'
 import { EmptyState, ErrorState } from '../ui/StateMessages'
@@ -50,43 +48,8 @@ export function AlbumGrid() {
           ) : (
             <ul className={GRID}>
               {albums.data.map((album, index) => (
-                <li key={album.id} className={clsx('relative', TILE_SIZE(index))}>
-                  <Link
-                    to={`/album/${album.slug}`}
-                    className="group relative block size-full overflow-hidden rounded-2xl"
-                  >
-                    <ImageWithFallback
-                      src={album.coverImage}
-                      alt=""
-                      className="size-full object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="from-ink/90 via-ink/35 absolute inset-0 bg-gradient-to-t to-transparent"
-                    />
-                    <div className="absolute inset-x-0 bottom-0 p-3 md:p-4">
-                      <p
-                        className={clsx(
-                          'font-heading leading-snug font-semibold text-white',
-                          index === 0 ? 'text-xl md:text-2xl' : 'text-sm md:text-base',
-                        )}
-                      >
-                        {album.title}
-                      </p>
-                      <p className="text-cream/80 mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs">
-                        {album.location && (
-                          <span className="inline-flex items-center gap-1">
-                            <MapPin className="size-3.5" aria-hidden="true" />
-                            {album.location}
-                          </span>
-                        )}
-                        <span className="inline-flex items-center gap-1">
-                          <Images className="size-3.5" aria-hidden="true" />
-                          {album.images.length} ảnh
-                        </span>
-                      </p>
-                    </div>
-                  </Link>
+                <li key={album.id} className={TILE_SIZE(index)}>
+                  <AlbumCard album={album} size={index === 0 ? 'large' : 'normal'} />
                 </li>
               ))}
             </ul>

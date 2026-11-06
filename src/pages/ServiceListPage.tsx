@@ -7,8 +7,9 @@ import { ServiceCard, ServiceCardSkeleton } from '../components/service/ServiceC
 import { ServiceFilterPanel } from '../components/service/ServiceFilterPanel'
 import { ServiceSearchBox } from '../components/service/ServiceSearchBox'
 import { SortSelect } from '../components/service/SortSelect'
-import { Breadcrumb, type BreadcrumbItem } from '../components/ui/Breadcrumb'
+import { type BreadcrumbItem } from '../components/ui/Breadcrumb'
 import { Drawer } from '../components/ui/Drawer'
+import { PageHeader } from '../components/ui/PageHeader'
 import { LoadingRegion } from '../components/ui/Skeleton'
 import { EmptyState, ErrorState } from '../components/ui/StateMessages'
 import { BUSINESS } from '../constants/business'
@@ -77,13 +78,7 @@ export function ServiceListPage() {
       <title>{`${filters.q ? `“${filters.q}” – ` : ''}${title} – ${BUSINESS.name}`}</title>
       <meta name="description" content={description} />
 
-      <div className="bg-blush/40 border-line border-b">
-        <div className="container-page py-8 md:py-10">
-          <Breadcrumb items={breadcrumb} />
-          <h1 className="mt-3 text-3xl font-bold md:text-4xl">{title}</h1>
-          <p className="text-muted mt-2 max-w-2xl leading-relaxed">{description}</p>
-        </div>
-      </div>
+      <PageHeader breadcrumb={breadcrumb} title={title} description={description} />
 
       <div className="container-page py-8 lg:grid lg:grid-cols-[15rem_1fr] lg:gap-10">
         {/* Cột bộ lọc – chỉ hiện trên máy tính; điện thoại dùng ngăn kéo "Bộ lọc" */}

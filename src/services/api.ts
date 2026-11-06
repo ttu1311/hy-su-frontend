@@ -12,8 +12,10 @@ import { services } from '../data/services'
 import { testimonials } from '../data/testimonials'
 import type {
   Album,
+  AlbumDetail,
   CategorySummary,
   Paginated,
+  PriceListSection,
   Service,
   ServiceDetail,
   ServiceQuery,
@@ -21,7 +23,7 @@ import type {
   Testimonial,
 } from '../types'
 import { simulateRequest } from './mockUtils'
-import { filterAndSortServices, pickRelatedServices } from './serviceQuery'
+import { filterAndSortServices, groupServicesByCategory, pickRelatedServices } from './serviceQuery'
 
 // ---------- Hàm trợ giúp nội bộ ----------
 
@@ -30,6 +32,10 @@ const categoryById = new Map(categories.map((c) => [c.id, c]))
 /** Khách chỉ thấy dịch vụ đang bật "hiển thị" */
 function visibleServices(): Service[] {
   return services.filter((s) => s.visible)
+}
+
+function visibleAlbums(): Album[] {
+  return albums.filter((a) => a.visible).sort((a, b) => b.createdAt.localeCompare(a.createdAt))
 }
 
 function toServiceSummary(service: Service): ServiceSummary {
@@ -94,14 +100,34 @@ export const api = {
     )
   },
 
+  /**
+   * Bảng giá: TÍNH từ chính dữ liệu dịch vụ (không nhập giá lần hai),
+   * nên sửa giá một dịch vụ là bảng giá tự đổi theo.
+   */
+  getPriceList(): Promise<PriceListSection[]> {
+    return simulateRequest(() =>
+      groupServicesByCategory(visibleServices().map(toServiceSummary), categories),
+    )
+  },
+
   /** Album đang hiển thị, mới nhất trước */
   getAlbums(limit?: number): Promise<Album[]> {
-    return simulateRequest(() =>
-      albums
-        .filter((a) => a.visible)
-        .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-        .slice(0, limit),
-    )
+    return simulateRequest(() => visibleAlbums().slice(0, limit))
+  },
+
+  /** Chi tiết album theo slug; null nếu không có (hoặc đang ẩn) → 404 */
+  getAlbumDetail(slug: string): Promise<AlbumDetail | null> {
+    return simulateRequest(() => {
+      const list = visibleAlbums()
+      const album = list.find((a) => a.slug === slug)
+      if (!album) return null
+      const category = album.categoryId ? categoryById.get(album.categoryId) : undefined
+      return {
+        album,
+        category: category && { id: category.id, slug: category.slug, name: category.name },
+        otherAlbums: list.filter((a) => a.id !== album.id).slice(0, 3),
+      }
+    })
   },
 
   getTestimonials(): Promise<Testimonial[]> {

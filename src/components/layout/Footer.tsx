@@ -1,10 +1,10 @@
-import { Clock, Mail, MapPin, Phone } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import { BUSINESS } from '../../constants/business'
 import { CONSULT_LINK, MAIN_NAV } from '../../constants/navigation'
 import { useAsync } from '../../hooks/useAsync'
 import { api } from '../../services/api'
+import { ContactInfo } from '../business/ContactInfo'
 import { Logo } from '../ui/Logo'
 import { FacebookIcon, TikTokIcon, ZaloIcon } from '../ui/SocialIcons'
 
@@ -55,48 +55,10 @@ export function Footer() {
             ))}
         </FooterColumn>
 
-        <FooterColumn title="Liên hệ">
-          <li>
-            <a
-              href={BUSINESS.hotlineHref}
-              className="inline-flex items-center gap-2 hover:text-white"
-            >
-              <Phone className="text-gold-light size-4 shrink-0" aria-hidden="true" />
-              Hotline: {BUSINESS.hotline}
-            </a>
-          </li>
-          <li>
-            <a
-              href={`mailto:${BUSINESS.email}`}
-              className="inline-flex items-center gap-2 hover:text-white"
-            >
-              <Mail className="text-gold-light size-4 shrink-0" aria-hidden="true" />
-              {BUSINESS.email}
-            </a>
-          </li>
-          <li>
-            <a
-              href={BUSINESS.mapUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-start gap-2 hover:text-white"
-            >
-              <MapPin className="text-gold-light mt-0.5 size-4 shrink-0" aria-hidden="true" />
-              {BUSINESS.address}
-            </a>
-          </li>
-          {BUSINESS.workingHours.map((wh) => (
-            <li key={wh.days} className="flex items-start gap-2">
-              <Clock className="text-gold-light mt-0.5 size-4 shrink-0" aria-hidden="true" />
-              <span>
-                {wh.days}: {wh.hours}
-              </span>
-            </li>
-          ))}
-          <li className="text-cream/70 pt-1 text-xs">
-            Phục vụ: {BUSINESS.serviceAreas.join(', ')}
-          </li>
-        </FooterColumn>
+        <div>
+          <FooterHeading>Liên hệ</FooterHeading>
+          <ContactInfo tone="dark" showServiceAreas />
+        </div>
       </div>
 
       <div className="border-cream/15 border-t">
@@ -111,12 +73,18 @@ export function Footer() {
   )
 }
 
+function FooterHeading({ children }: { children: ReactNode }) {
+  return (
+    <h2 className="text-gold-light mb-4 font-sans text-sm font-semibold tracking-wider uppercase">
+      {children}
+    </h2>
+  )
+}
+
 function FooterColumn({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div>
-      <h2 className="text-gold-light mb-4 font-sans text-sm font-semibold tracking-wider uppercase">
-        {title}
-      </h2>
+      <FooterHeading>{title}</FooterHeading>
       <ul className="space-y-2.5 text-sm">{children}</ul>
     </div>
   )

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import type { PriceOption, ServiceSummary } from '../types'
+import type { Category, PriceOption, ServiceSummary } from '../types'
 import { normalizeText } from '../utils/normalizeText'
-import { filterAndSortServices, pickRelatedServices } from './serviceQuery'
+import { filterAndSortServices, groupServicesByCategory, pickRelatedServices } from './serviceQuery'
 
 /** Tạo nhanh một dịch vụ giả cho test – chỉ điền những trường cần thiết */
 function makeService(
@@ -114,5 +114,35 @@ describe('pickRelatedServices', () => {
 
   it('giới hạn số lượng', () => {
     expect(pickRelatedServices(list, { id: 'a1', categoryId: 'cat-a' }, 1)).toHaveLength(1)
+  })
+})
+
+describe('groupServicesByCategory', () => {
+  const category = (id: string, order: number): Category => ({
+    id,
+    slug: id,
+    name: id,
+    description: '',
+    icon: 'flower',
+    image: '',
+    order,
+  })
+  const cats = [category('cat-b', 2), category('cat-a', 1), category('cat-empty', 3)]
+  const list = [
+    makeService('b-contact', { price: { type: 'contact' }, categoryId: 'cat-b' }),
+    makeService('b-cheap', {
+      price: { type: 'fixed', amount: 100, unit: 'set' },
+      categoryId: 'cat-b',
+    }),
+    makeService('a1', { price: { type: 'fixed', amount: 500, unit: 'set' }, categoryId: 'cat-a' }),
+  ]
+  const sections = groupServicesByCategory(list, cats)
+
+  it('danh mục theo thứ tự, bỏ danh mục không có dịch vụ', () => {
+    expect(sections.map((s) => s.category.id)).toEqual(['cat-a', 'cat-b'])
+  })
+
+  it('trong danh mục: giá thấp trước, "Liên hệ báo giá" cuối', () => {
+    expect(ids(sections[1]?.services ?? [])).toEqual(['b-cheap', 'b-contact'])
   })
 })

@@ -1,25 +1,17 @@
 import { ArrowRight, MapPin } from 'lucide-react'
 import { Link } from 'react-router'
-import { BUSINESS, YEARS_OF_EXPERIENCE } from '../../constants/business'
-import { picsum } from '../../data/images'
+import { BUSINESS } from '../../constants/business'
+import { BusinessStats } from '../business/BusinessStats'
 import { ImageWithFallback } from '../ui/ImageWithFallback'
-
-// Ảnh minh hoạ cho mục giới thiệu – thay bằng ảnh đội ngũ/xưởng thật của bạn
-const ABOUT_IMAGE = picsum('about', 900, 1100)
 
 /** Mục "Về chúng tôi" ngắn trên trang chủ – bản đầy đủ ở trang /gioi-thieu */
 export function AboutPreview() {
-  const stats = [
-    { value: String(YEARS_OF_EXPERIENCE), label: 'Năm kinh nghiệm' },
-    ...BUSINESS.stats,
-  ]
-
   return (
     <section aria-labelledby="about-title" className="container-page py-14 md:py-20">
       <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <div className="relative mx-auto w-full max-w-md lg:max-w-none">
           <ImageWithFallback
-            src={ABOUT_IMAGE}
+            src={BUSINESS.images.about}
             alt={`Đội ngũ ${BUSINESS.name} chuẩn bị cho một lễ cưới`}
             width={900}
             height={1100}
@@ -46,16 +38,7 @@ export function AboutPreview() {
             Phục vụ: {BUSINESS.serviceAreas.join(', ')}
           </p>
 
-          <dl className="border-line mt-8 grid grid-cols-2 gap-6 border-t pt-8 sm:grid-cols-4">
-            {stats.map((stat) => (
-              <div key={stat.label} className="flex flex-col">
-                <dt className="text-muted text-sm">{stat.label}</dt>
-                <dd className="font-heading text-primary order-first text-3xl font-bold">
-                  {stat.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <BusinessStats className="border-line mt-8 border-t pt-8" />
 
           <Link
             to="/gioi-thieu"

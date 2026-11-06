@@ -149,6 +149,8 @@ export interface Business {
   stats: { value: string; label: string }[]
   /** Khu vực phục vụ chung cho cả doanh nghiệp */
   serviceAreas: string[]
+  /** Ảnh trang trí của giao diện (đầu trang chủ, mục giới thiệu) */
+  images: { hero: string; heroMobile: string; about: string; story: string }
   social: { facebook?: string; tiktok?: string; youtube?: string }
 }
 
@@ -194,4 +196,18 @@ export interface ServiceDetail {
   testimonials: Testimonial[]
   /** Dịch vụ khác trong cùng danh mục */
   related: ServiceSummary[]
+}
+
+/** Một nhóm trong trang Bảng giá: một danh mục và các dịch vụ của nó */
+export interface PriceListSection {
+  category: Category
+  services: ServiceSummary[]
+}
+
+/** Dữ liệu cho trang chi tiết album */
+export interface AlbumDetail {
+  album: Album
+  category?: Pick<Category, 'id' | 'slug' | 'name'>
+  /** Vài album khác để xem tiếp */
+  otherAlbums: Album[]
 }

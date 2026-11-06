@@ -3,7 +3,7 @@
  * để dễ viết test. Khi có backend, phần này sẽ do server làm (SQL WHERE / ORDER BY).
  */
 import { PRICE_RANGES } from '../constants/serviceFilters'
-import type { PriceRange, ServiceSort, ServiceSummary } from '../types'
+import type { Category, PriceListSection, PriceRange, ServiceSort, ServiceSummary } from '../types'
 import { getMinPrice } from '../utils/formatPrice'
 import { normalizeText } from '../utils/normalizeText'
 
@@ -66,6 +66,23 @@ export function pickRelatedServices(
     .filter((s) => s.categoryId === current.categoryId && s.id !== current.id)
     .sort(COMPARATORS.featured)
     .slice(0, limit)
+}
+
+/**
+ * Gom dịch vụ theo danh mục cho trang Bảng giá: danh mục theo thứ tự hiển thị,
+ * trong mỗi danh mục giá thấp lên trước ("Liên hệ báo giá" cuối). Bỏ danh mục rỗng.
+ */
+export function groupServicesByCategory(
+  services: ServiceSummary[],
+  categories: Category[],
+): PriceListSection[] {
+  return [...categories]
+    .sort((a, b) => a.order - b.order)
+    .map((category) => ({
+      category,
+      services: services.filter((s) => s.categoryId === category.id).sort(COMPARATORS['price-asc']),
+    }))
+    .filter((section) => section.services.length > 0)
 }
 
 /** Lọc rồi sắp xếp. Trả về mảng MỚI, không đụng vào mảng gốc. */

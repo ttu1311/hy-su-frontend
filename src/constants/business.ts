@@ -1,3 +1,4 @@
+import { picsum } from '../data/images'
 import type { Business } from '../types'
 
 /**
@@ -33,6 +34,13 @@ export const BUSINESS: Business = {
     { value: '98%', label: 'Khách hài lòng' },
   ],
   serviceAreas: ['Hà Nội', 'Bắc Ninh', 'Hưng Yên', 'Hải Phòng', 'Phú Thọ'],
+  // Ảnh demo từ picsum – thay bằng ảnh thật (đặt trong public/images/, ví dụ '/images/hero.jpg')
+  images: {
+    hero: picsum('hero', 1920, 1080),
+    heroMobile: picsum('hero', 900, 1200),
+    about: picsum('about', 900, 1100),
+    story: picsum('story', 1200, 800),
+  },
   social: {
     facebook: 'https://www.facebook.com/',
     tiktok: 'https://www.tiktok.com/',
