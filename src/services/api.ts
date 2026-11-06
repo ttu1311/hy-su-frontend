@@ -13,6 +13,8 @@ import { testimonials } from '../data/testimonials'
 import type {
   Album,
   AlbumDetail,
+  Inquiry,
+  InquiryInput,
   CategorySummary,
   Paginated,
   PriceListSection,
@@ -22,8 +24,9 @@ import type {
   ServiceSummary,
   Testimonial,
 } from '../types'
-import { simulateRequest } from './mockUtils'
+import { ApiError, simulateRequest } from './mockUtils'
 import { filterAndSortServices, groupServicesByCategory, pickRelatedServices } from './serviceQuery'
+import { readList, STORAGE_KEYS, writeList } from './storage'
 
 // ---------- Hàm trợ giúp nội bộ ----------
 
@@ -132,5 +135,39 @@ export const api = {
 
   getTestimonials(): Promise<Testimonial[]> {
     return simulateRequest(() => testimonials)
+  },
+
+  /**
+   * Gửi yêu cầu tư vấn. Hiện tại: lưu vào localStorage của trình duyệt.
+   * Khi có backend: thay bằng fetch('/api/inquiries', { method: 'POST', body: … }).
+   */
+  submitInquiry(input: InquiryInput): Promise<Inquiry> {
+    return simulateRequest(() => {
+      // Kiểm tra lại phía "server": dịch vụ/gói phải có thật và đang hiển thị
+      const service = input.serviceId
+        ? visibleServices().find((s) => s.id === input.serviceId)
+        : undefined
+      if (input.serviceId && !service) {
+        throw new ApiError('Dịch vụ bạn chọn không còn tồn tại. Vui lòng chọn lại.')
+      }
+      const pkg =
+        service?.price.type === 'packages'
+          ? service.price.packages.find((p) => p.id === input.packageId)
+          : undefined
+
+      const inquiry: Inquiry = {
+        ...input,
+        serviceId: service?.id,
+        serviceTitle: service?.title,
+        packageId: pkg?.id,
+        packageName: pkg?.name,
+        id: crypto.randomUUID(),
+        status: 'new',
+        createdAt: new Date().toISOString(),
+      }
+      // Yêu cầu mới nhất lên đầu danh sách
+      writeList(STORAGE_KEYS.inquiries, [inquiry, ...readList<Inquiry>(STORAGE_KEYS.inquiries)])
+      return inquiry
+    })
   },
 }

@@ -27,6 +27,7 @@ Website giới thiệu dịch vụ của **một** đơn vị cưới hỏi tr�
 | [React Router](https://reactrouter.com) (declarative mode) | Chuyển trang                |
 | [Tailwind CSS v4](https://tailwindcss.com)                 | Style, mobile-first         |
 | [lucide-react](https://lucide.dev)                         | Icon                        |
+| react-hook-form + zod                                      | Form và kiểm tra dữ liệu    |
 | oxlint, Prettier                                           | Kiểm tra lỗi và format code |
 
 ## Chạy trên máy (macOS)
@@ -102,7 +103,8 @@ src/
 ├─ services/
 │  ├─ api.ts             # CỔNG DUY NHẤT lấy dữ liệu (sau này thay bằng fetch)
 │  └─ mockUtils.ts       # Giả độ trễ 300–700ms, giả lỗi bằng ?mockError=1
-├─ hooks/                # useAsync (tải dữ liệu), useServiceFilters (bộ lọc ↔ URL)
+├─ hooks/                # useAsync (tải dữ liệu), useServiceFilters (bộ lọc ↔ URL), useToast
+├─ validation/           # Quy tắc kiểm tra form (zod) + test
 ├─ utils/                # formatPrice, formatRating, formatDate
 ├─ constants/            # Thông tin doanh nghiệp, menu, đơn vị giá (số liệu GIẢ)
 ├─ components/
@@ -137,6 +139,6 @@ Font: **Playfair Display** cho tiêu đề và **Be Vietnam Pro** cho nội dung
 - [x] **Phase 3:** danh sách dịch vụ: lọc theo danh mục, khoảng giá, từ khoá (không dấu); sắp xếp; "Xem thêm"; bộ lọc nằm trên URL; Vitest
 - [x] **Phase 4:** chi tiết dịch vụ: thư viện ảnh + lightbox (←/→/Esc, vuốt), bảng các gói, cảm nhận khách, dịch vụ liên quan, thanh liên hệ trên điện thoại, 404
 - [x] **Phase 5:** bảng giá (tính từ dữ liệu dịch vụ), album + chi tiết album (lightbox), trang giới thiệu
-- [ ] **Phase 6:** form tư vấn
+- [x] **Phase 6:** form tư vấn (react-hook-form + zod), điền sẵn dịch vụ/gói từ URL, lưu yêu cầu vào localStorage, màn hình cảm ơn
 - [ ] **Phase 7–8:** khu quản trị (dịch vụ, ảnh, album, yêu cầu tư vấn)
 - [ ] **Phase 9:** hoàn thiện, deploy

@@ -106,18 +106,29 @@ export interface Testimonial {
   serviceId?: string
 }
 
-// ---------- Tư vấn (dùng từ Phase 6) ----------
+// ---------- Yêu cầu tư vấn ----------
 
-export interface Inquiry {
-  id: string
-  serviceId?: string
+/** Dữ liệu khách gửi lên từ form tư vấn */
+export interface InquiryInput {
   customerName: string
+  /** Đã chuẩn hoá, VD: 0912345678 */
   phone: string
   email?: string
-  weddingDate: string
-  /** Nơi tổ chức – khách tự nhập */
-  location?: string
+  /** 'YYYY-MM-DD'; không có = chưa chốt ngày */
+  weddingDate?: string
+  serviceId?: string
+  packageId?: string
   note: string
+  /** Khách đã tick "đồng ý cho phép liên hệ lại" */
+  consent: true
+}
+
+/** Một yêu cầu tư vấn đã lưu (thêm mã, thời gian, trạng thái xử lý) */
+export interface Inquiry extends InquiryInput {
+  id: string
+  /** Lưu kèm tên dịch vụ/gói lúc gửi – dịch vụ có đổi tên sau này vẫn đọc được */
+  serviceTitle?: string
+  packageName?: string
   status: 'new' | 'contacted' | 'closed'
   createdAt: string
 }

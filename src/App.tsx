@@ -4,6 +4,7 @@ import { AboutPage } from './pages/AboutPage'
 import { AlbumDetailPage } from './pages/AlbumDetailPage'
 import { AlbumListPage } from './pages/AlbumListPage'
 import { HomePage } from './pages/HomePage'
+import { InquiryPage } from './pages/InquiryPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { PlaceholderPage } from './pages/PlaceholderPage'
 import { PriceListPage } from './pages/PriceListPage'
@@ -27,7 +28,7 @@ export default function App() {
         <Route path="album" element={<AlbumListPage />} />
         <Route path="album/:albumSlug" element={<AlbumDetailPage />} />
         <Route path="gioi-thieu" element={<AboutPage />} />
-        <Route path="tu-van" element={<PlaceholderPage title="Tư vấn & liên hệ" />} />
+        <Route path="tu-van" element={<InquiryPage />} />
         <Route path="quan-tri/*" element={<PlaceholderPage title="Quản trị" />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>

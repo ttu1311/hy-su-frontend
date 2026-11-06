@@ -1,6 +1,6 @@
 import { Quote } from 'lucide-react'
 import type { Testimonial } from '../../types'
-import { formatMonthYear } from '../../utils/formatMonthYear'
+import { formatMonthYear } from '../../utils/formatDate'
 import { Monogram } from '../ui/Monogram'
 import { RatingStars } from '../ui/RatingStars'
 

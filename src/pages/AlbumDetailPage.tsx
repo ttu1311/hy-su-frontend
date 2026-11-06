@@ -10,7 +10,7 @@ import { BUSINESS } from '../constants/business'
 import { useAsync } from '../hooks/useAsync'
 import { api } from '../services/api'
 import type { AlbumDetail } from '../types'
-import { formatMonthYear } from '../utils/formatMonthYear'
+import { formatMonthYear } from '../utils/formatDate'
 import { NotFoundPage } from './NotFoundPage'
 
 /** /album/:albumSlug */
