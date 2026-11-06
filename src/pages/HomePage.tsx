@@ -17,6 +17,7 @@ export function HomePage() {
     <>
       {/* React 19 tự đưa thẻ <title> này lên <head> */}
       <title>{`${BUSINESS.name} – ${BUSINESS.tagline}`}</title>
+      <meta name="description" content={BUSINESS.description} />
 
       <HeroSearch />
       <CategoryGrid />

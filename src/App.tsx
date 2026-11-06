@@ -3,6 +3,7 @@ import { MainLayout } from './components/layout/MainLayout'
 import { HomePage } from './pages/HomePage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { PlaceholderPage } from './pages/PlaceholderPage'
+import { ServiceDetailPage } from './pages/ServiceDetailPage'
 import { ServiceListPage } from './pages/ServiceListPage'
 
 /**
@@ -16,7 +17,7 @@ export default function App() {
       <Route element={<MainLayout />}>
         <Route index element={<HomePage />} />
         <Route path="dich-vu" element={<ServiceListPage />} />
-        <Route path="dich-vu/:serviceSlug" element={<PlaceholderPage title="Chi tiết dịch vụ" />} />
+        <Route path="dich-vu/:serviceSlug" element={<ServiceDetailPage />} />
         <Route path="danh-muc/:categorySlug" element={<ServiceListPage />} />
         <Route path="bang-gia" element={<PlaceholderPage title="Bảng giá" />} />
         <Route path="album" element={<PlaceholderPage title="Album" />} />

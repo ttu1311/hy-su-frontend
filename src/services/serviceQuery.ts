@@ -54,6 +54,20 @@ const COMPARATORS: Record<ServiceSort, (a: ServiceSummary, b: ServiceSummary) =>
   'price-desc': (a, b) => compareByPrice(a, b, -1) || byNewest(a, b),
 }
 
+/**
+ * Dịch vụ liên quan: cùng danh mục, bỏ chính nó, ưu tiên nổi bật rồi mới cập nhật.
+ */
+export function pickRelatedServices(
+  services: ServiceSummary[],
+  current: Pick<ServiceSummary, 'id' | 'categoryId'>,
+  limit = 4,
+): ServiceSummary[] {
+  return services
+    .filter((s) => s.categoryId === current.categoryId && s.id !== current.id)
+    .sort(COMPARATORS.featured)
+    .slice(0, limit)
+}
+
 /** Lọc rồi sắp xếp. Trả về mảng MỚI, không đụng vào mảng gốc. */
 export function filterAndSortServices(
   services: ServiceSummary[],

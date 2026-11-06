@@ -15,12 +15,13 @@ import type {
   CategorySummary,
   Paginated,
   Service,
+  ServiceDetail,
   ServiceQuery,
   ServiceSummary,
   Testimonial,
 } from '../types'
 import { simulateRequest } from './mockUtils'
-import { filterAndSortServices } from './serviceQuery'
+import { filterAndSortServices, pickRelatedServices } from './serviceQuery'
 
 // ---------- Hàm trợ giúp nội bộ ----------
 
@@ -63,6 +64,22 @@ export const api = {
     return simulateRequest(() => {
       const matched = filterAndSortServices(visibleServices().map(toServiceSummary), query)
       return { items: matched.slice(0, query.limit), total: matched.length }
+    })
+  },
+
+  /**
+   * Chi tiết một dịch vụ theo slug, kèm cảm nhận khách và dịch vụ liên quan.
+   * Trả về null nếu không có (hoặc đang ẩn) → trang hiện 404.
+   */
+  getServiceDetail(slug: string): Promise<ServiceDetail | null> {
+    return simulateRequest(() => {
+      const service = visibleServices().find((s) => s.slug === slug)
+      if (!service) return null
+      return {
+        service: toServiceSummary(service),
+        testimonials: testimonials.filter((t) => t.serviceId === service.id),
+        related: pickRelatedServices(visibleServices().map(toServiceSummary), service, 4),
+      }
     })
   },
 

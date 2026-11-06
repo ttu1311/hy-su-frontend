@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { PriceOption, ServiceSummary } from '../types'
 import { normalizeText } from '../utils/normalizeText'
-import { filterAndSortServices } from './serviceQuery'
+import { filterAndSortServices, pickRelatedServices } from './serviceQuery'
 
 /** Tạo nhanh một dịch vụ giả cho test – chỉ điền những trường cần thiết */
 function makeService(
@@ -97,5 +97,22 @@ describe('filterAndSortServices', () => {
     const before = ids(services)
     filterAndSortServices(services, { sort: 'price-desc' })
     expect(ids(services)).toEqual(before)
+  })
+})
+
+describe('pickRelatedServices', () => {
+  const list = [
+    makeService('a1', { price: { type: 'contact' }, categoryId: 'cat-a' }),
+    makeService('a2', { price: { type: 'contact' }, categoryId: 'cat-a', featured: true }),
+    makeService('a3', { price: { type: 'contact' }, categoryId: 'cat-a' }),
+    makeService('b1', { price: { type: 'contact' }, categoryId: 'cat-b' }),
+  ]
+
+  it('chỉ lấy cùng danh mục, bỏ chính nó, nổi bật lên trước', () => {
+    expect(ids(pickRelatedServices(list, { id: 'a1', categoryId: 'cat-a' }))).toEqual(['a2', 'a3'])
+  })
+
+  it('giới hạn số lượng', () => {
+    expect(pickRelatedServices(list, { id: 'a1', categoryId: 'cat-a' }, 1)).toHaveLength(1)
   })
 })

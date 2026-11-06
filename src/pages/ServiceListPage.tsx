@@ -51,6 +51,9 @@ export function ServiceListPage() {
   if (filters.categorySlug && categoryList && !category) return <NotFoundPage />
 
   const title = category?.name ?? 'Tất cả dịch vụ'
+  const description =
+    category?.description ??
+    `Toàn bộ dịch vụ cưới hỏi trọn gói của ${BUSINESS.name}, giá ghi rõ theo gói và đơn vị tính.`
   const breadcrumb: BreadcrumbItem[] = [
     { label: 'Trang chủ', to: '/' },
     ...(category ? [{ label: 'Dịch vụ', to: '/dich-vu' }, { label: category.name }] : []),
@@ -72,15 +75,13 @@ export function ServiceListPage() {
   return (
     <>
       <title>{`${filters.q ? `“${filters.q}” – ` : ''}${title} – ${BUSINESS.name}`}</title>
+      <meta name="description" content={description} />
 
       <div className="bg-blush/40 border-line border-b">
         <div className="container-page py-8 md:py-10">
           <Breadcrumb items={breadcrumb} />
           <h1 className="mt-3 text-3xl font-bold md:text-4xl">{title}</h1>
-          <p className="text-muted mt-2 max-w-2xl leading-relaxed">
-            {category?.description ??
-              `Toàn bộ dịch vụ cưới hỏi trọn gói của ${BUSINESS.name}, giá ghi rõ theo gói và đơn vị tính.`}
-          </p>
+          <p className="text-muted mt-2 max-w-2xl leading-relaxed">{description}</p>
         </div>
       </div>
 

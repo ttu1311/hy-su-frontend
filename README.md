@@ -108,7 +108,7 @@ src/
 ├─ components/
 │  ├─ layout/            # MainLayout, Header, MobileMenu, Footer, FloatingContact
 │  ├─ ui/                # Dùng chung: Skeleton, EmptyState, ErrorState, RatingStars...
-│  ├─ service/           # PriceDisplay, ServiceCard
+│  ├─ service/           # PriceDisplay, ServiceCard, ImageGallery, PricePackages, bộ lọc…
 │  └─ home/              # 8 section của trang chủ
 └─ pages/                # Mỗi file là một trang
 ```
@@ -133,7 +133,7 @@ Font: **Playfair Display** cho tiêu đề và **Be Vietnam Pro** cho nội dung
 - [x] **Phase 1a–1b:** dựng dự án, layout, dữ liệu mẫu, lớp api, trang chủ
 - [x] **Phase 2 – Dọn dẹp:** chuyển từ "sàn nhiều nhà cung cấp" sang web của một doanh nghiệp; thông tin doanh nghiệp gom vào một file; dữ liệu demo 10 danh mục / 30 dịch vụ
 - [x] **Phase 3:** danh sách dịch vụ: lọc theo danh mục, khoảng giá, từ khoá (không dấu); sắp xếp; "Xem thêm"; bộ lọc nằm trên URL; Vitest
-- [ ] **Phase 4:** chi tiết dịch vụ
+- [x] **Phase 4:** chi tiết dịch vụ: thư viện ảnh + lightbox (←/→/Esc, vuốt), bảng các gói, cảm nhận khách, dịch vụ liên quan, thanh liên hệ trên điện thoại, 404
 - [ ] **Phase 5:** bảng giá, giới thiệu, album
 - [ ] **Phase 6:** form tư vấn
 - [ ] **Phase 7–8:** khu quản trị (dịch vụ, ảnh, album, yêu cầu tư vấn)

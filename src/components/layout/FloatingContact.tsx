@@ -8,9 +8,15 @@ import { ZaloIcon } from '../ui/SocialIcons'
  * Nút liên hệ nổi góc phải dưới: Gọi hotline / Zalo / Messenger của doanh nghiệp.
  * Trang chi tiết dịch vụ (Phase 3) sẽ dùng thanh liên hệ dưới đáy thay cho nút này.
  */
-export function FloatingContact() {
+export function FloatingContact({ hideOnMobile = false }: { hideOnMobile?: boolean }) {
   return (
-    <nav aria-label="Liên hệ nhanh" className="fixed right-3 bottom-4 z-30 md:right-6 md:bottom-6">
+    <nav
+      aria-label="Liên hệ nhanh"
+      className={clsx(
+        'fixed right-3 bottom-4 z-30 md:right-6 md:bottom-6',
+        hideOnMobile && 'hidden md:block',
+      )}
+    >
       <ul className="flex flex-col gap-3">
         {/* Điện thoại chỉ hiện Zalo + Gọi để đỡ che nội dung; Messenger hiện từ tablet trở lên */}
         {BUSINESS.messengerUrl && (

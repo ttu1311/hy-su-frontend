@@ -186,3 +186,12 @@ export interface Paginated<T> {
   items: T[]
   total: number
 }
+
+/** Dữ liệu cho trang chi tiết dịch vụ – lấy trong MỘT lần gọi api */
+export interface ServiceDetail {
+  service: ServiceSummary
+  /** Cảm nhận khách gắn với dịch vụ này (có thể rỗng) */
+  testimonials: Testimonial[]
+  /** Dịch vụ khác trong cùng danh mục */
+  related: ServiceSummary[]
+}

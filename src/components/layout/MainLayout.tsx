@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Outlet, useLocation } from 'react-router'
+import { matchPath, Outlet, useLocation } from 'react-router'
 import { FloatingContact } from './FloatingContact'
 import { Footer } from './Footer'
 import { Header } from './Header'
@@ -27,7 +27,8 @@ export function MainLayout() {
         <Outlet />
       </main>
       <Footer />
-      <FloatingContact />
+      {/* Trang chi tiết dịch vụ có thanh liên hệ riêng ở đáy màn hình điện thoại */}
+      <FloatingContact hideOnMobile={matchPath('/dich-vu/:serviceSlug', pathname) !== null} />
     </div>
   )
 }

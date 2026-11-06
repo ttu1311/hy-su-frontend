@@ -1,10 +1,7 @@
-import { Quote } from 'lucide-react'
 import { useAsync } from '../../hooks/useAsync'
 import { api } from '../../services/api'
-import { formatDate } from '../../utils/formatDate'
+import { TestimonialCard } from '../testimonial/TestimonialCard'
 import { HorizontalScroller } from '../ui/HorizontalScroller'
-import { Monogram } from '../ui/Monogram'
-import { RatingStars } from '../ui/RatingStars'
 import { SectionHeading } from '../ui/SectionHeading'
 import { LoadingRegion, Skeleton } from '../ui/Skeleton'
 import { ErrorState } from '../ui/StateMessages'
@@ -44,23 +41,7 @@ export function TestimonialSlider() {
             label="Cảm nhận của các cặp đôi"
             itemClassName={SLIDE_WIDTH}
             items={testimonials.data.map((item) => (
-              <figure
-                key={item.id}
-                className="border-line flex h-full flex-col rounded-2xl border bg-white p-6 shadow-sm"
-              >
-                <Quote className="text-gold size-8" aria-hidden="true" />
-                <RatingStars rating={item.rating} className="mt-3" />
-                <blockquote className="mt-3 flex-1 leading-relaxed">“{item.content}”</blockquote>
-                <figcaption className="border-line mt-5 flex items-center gap-3 border-t pt-4">
-                  <Monogram name={item.coupleName} className="size-11 text-sm" />
-                  <span>
-                    <span className="block font-semibold">{item.coupleName}</span>
-                    <span className="text-muted block text-sm">
-                      {item.location} · Cưới {formatDate(item.weddingDate)}
-                    </span>
-                  </span>
-                </figcaption>
-              </figure>
+              <TestimonialCard key={item.id} testimonial={item} />
             ))}
           />
         )}
