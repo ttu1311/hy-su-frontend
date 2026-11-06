@@ -3,6 +3,7 @@ import { MainLayout } from './components/layout/MainLayout'
 import { HomePage } from './pages/HomePage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { PlaceholderPage } from './pages/PlaceholderPage'
+import { ServiceListPage } from './pages/ServiceListPage'
 
 /**
  * Khai báo route theo kiểu "declarative" của React Router:
@@ -14,12 +15,9 @@ export default function App() {
     <Routes>
       <Route element={<MainLayout />}>
         <Route index element={<HomePage />} />
-        <Route path="dich-vu" element={<PlaceholderPage title="Dịch vụ" />} />
+        <Route path="dich-vu" element={<ServiceListPage />} />
         <Route path="dich-vu/:serviceSlug" element={<PlaceholderPage title="Chi tiết dịch vụ" />} />
-        <Route
-          path="danh-muc/:categorySlug"
-          element={<PlaceholderPage title="Danh mục dịch vụ" />}
-        />
+        <Route path="danh-muc/:categorySlug" element={<ServiceListPage />} />
         <Route path="bang-gia" element={<PlaceholderPage title="Bảng giá" />} />
         <Route path="album" element={<PlaceholderPage title="Album" />} />
         <Route path="album/:albumSlug" element={<PlaceholderPage title="Chi tiết album" />} />

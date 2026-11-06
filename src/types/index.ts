@@ -163,3 +163,26 @@ export interface CategorySummary extends Category {
 export interface ServiceSummary extends Service {
   category: Pick<Category, 'id' | 'slug' | 'name'>
 }
+
+// ---------- Tìm kiếm, lọc, sắp xếp dịch vụ ----------
+
+/** Khoảng giá để lọc – so với mức giá thấp nhất của dịch vụ */
+export type PriceRange = 'under-2m' | '2m-5m' | '5m-10m' | 'over-10m' | 'contact'
+
+export type ServiceSort = 'featured' | 'newest' | 'price-asc' | 'price-desc'
+
+/** Điều kiện gửi cho lớp api khi lấy danh sách dịch vụ */
+export interface ServiceQuery {
+  q?: string
+  categorySlug?: string
+  priceRange?: PriceRange
+  sort: ServiceSort
+  /** Số dịch vụ tối đa trả về ("Xem thêm" = tăng limit) */
+  limit: number
+}
+
+/** Một trang kết quả: `items` là phần đã lấy, `total` là tổng số khớp điều kiện */
+export interface Paginated<T> {
+  items: T[]
+  total: number
+}

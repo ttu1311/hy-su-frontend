@@ -1,14 +1,15 @@
 import clsx from 'clsx'
 import { Clock, Menu, Phone } from 'lucide-react'
 import { useState } from 'react'
-import { Link, NavLink } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { BUSINESS } from '../../constants/business'
-import { CONSULT_LINK, MAIN_NAV } from '../../constants/navigation'
+import { CONSULT_LINK, isNavItemActive, MAIN_NAV } from '../../constants/navigation'
 import { Logo } from '../ui/Logo'
 import { MobileMenu } from './MobileMenu'
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const { pathname } = useLocation()
 
   return (
     <>
@@ -43,18 +44,18 @@ export function Header() {
             <ul className="flex items-center gap-1">
               {MAIN_NAV.map((item) => (
                 <li key={item.to}>
-                  <NavLink
+                  <Link
                     to={item.to}
-                    end={item.to === '/'}
-                    className={({ isActive }) =>
-                      clsx(
-                        'rounded-full px-3 py-2 text-[0.95rem] font-medium whitespace-nowrap transition-colors xl:px-4',
-                        isActive ? 'bg-blush text-primary' : 'hover:text-primary',
-                      )
-                    }
+                    aria-current={isNavItemActive(item, pathname) ? 'page' : undefined}
+                    className={clsx(
+                      'rounded-full px-3 py-2 text-[0.95rem] font-medium whitespace-nowrap transition-colors xl:px-4',
+                      isNavItemActive(item, pathname)
+                        ? 'bg-blush text-primary'
+                        : 'hover:text-primary',
+                    )}
                   >
                     {item.label}
-                  </NavLink>
+                  </Link>
                 </li>
               ))}
             </ul>

@@ -85,6 +85,7 @@ Rồi mở địa chỉ `Network: http://192.168.x.x:5173` hiện trong terminal
 | `npm run build`   | Kiểm tra kiểu TypeScript và build bản production vào `dist/` |
 | `npm run preview` | Chạy thử bản đã build                                        |
 | `npm run lint`    | Tìm lỗi code bằng oxlint                                     |
+| `npm test`        | Chạy unit test (Vitest)                                      |
 | `npm run format`  | Tự format code bằng Prettier                                 |
 
 **VS Code:** khi mở dự án, VS Code sẽ gợi ý cài các extension Tailwind CSS IntelliSense, Prettier, Oxc (khai báo trong `.vscode/extensions.json`).
@@ -101,7 +102,7 @@ src/
 ├─ services/
 │  ├─ api.ts             # CỔNG DUY NHẤT lấy dữ liệu (sau này thay bằng fetch)
 │  └─ mockUtils.ts       # Giả độ trễ 300–700ms, giả lỗi bằng ?mockError=1
-├─ hooks/useAsync.ts     # Trạng thái loading / success / error khi tải dữ liệu
+├─ hooks/                # useAsync (tải dữ liệu), useServiceFilters (bộ lọc ↔ URL)
 ├─ utils/                # formatPrice, formatRating, formatDate
 ├─ constants/            # Thông tin doanh nghiệp, menu, đơn vị giá (số liệu GIẢ)
 ├─ components/
@@ -131,7 +132,7 @@ Font: **Playfair Display** cho tiêu đề và **Be Vietnam Pro** cho nội dung
 
 - [x] **Phase 1a–1b:** dựng dự án, layout, dữ liệu mẫu, lớp api, trang chủ
 - [x] **Phase 2 – Dọn dẹp:** chuyển từ "sàn nhiều nhà cung cấp" sang web của một doanh nghiệp; thông tin doanh nghiệp gom vào một file; dữ liệu demo 10 danh mục / 30 dịch vụ
-- [ ] **Phase 3:** danh sách dịch vụ + lọc, sắp xếp
+- [x] **Phase 3:** danh sách dịch vụ: lọc theo danh mục, khoảng giá, từ khoá (không dấu); sắp xếp; "Xem thêm"; bộ lọc nằm trên URL; Vitest
 - [ ] **Phase 4:** chi tiết dịch vụ
 - [ ] **Phase 5:** bảng giá, giới thiệu, album
 - [ ] **Phase 6:** form tư vấn

@@ -1,9 +1,9 @@
 import clsx from 'clsx'
 import { Phone, X } from 'lucide-react'
 import { useEffect, useRef } from 'react'
-import { Link, NavLink } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { BUSINESS } from '../../constants/business'
-import { CONSULT_LINK, MAIN_NAV } from '../../constants/navigation'
+import { CONSULT_LINK, isNavItemActive, MAIN_NAV } from '../../constants/navigation'
 import { Logo } from '../ui/Logo'
 import { ZaloIcon } from '../ui/SocialIcons'
 
@@ -19,6 +19,7 @@ interface MobileMenuProps {
  */
 export function MobileMenu({ open, onClose }: MobileMenuProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
+  const { pathname } = useLocation()
 
   // Đồng bộ state `open` của React với trạng thái mở/đóng của <dialog>
   useEffect(() => {
@@ -57,19 +58,17 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
           <ul className="space-y-1">
             {MAIN_NAV.map((item) => (
               <li key={item.to}>
-                <NavLink
+                <Link
                   to={item.to}
-                  end={item.to === '/'}
+                  aria-current={isNavItemActive(item, pathname) ? 'page' : undefined}
                   onClick={onClose}
-                  className={({ isActive }) =>
-                    clsx(
-                      'flex min-h-12 items-center rounded-xl px-4 text-base font-medium',
-                      isActive ? 'bg-blush text-primary' : 'hover:bg-blush/60',
-                    )
-                  }
+                  className={clsx(
+                    'flex min-h-12 items-center rounded-xl px-4 text-base font-medium',
+                    isNavItemActive(item, pathname) ? 'bg-blush text-primary' : 'hover:bg-blush/60',
+                  )}
                 >
                   {item.label}
-                </NavLink>
+                </Link>
               </li>
             ))}
           </ul>

@@ -10,8 +10,17 @@ import { albums } from '../data/albums'
 import { categories } from '../data/categories'
 import { services } from '../data/services'
 import { testimonials } from '../data/testimonials'
-import type { Album, CategorySummary, Service, ServiceSummary, Testimonial } from '../types'
+import type {
+  Album,
+  CategorySummary,
+  Paginated,
+  Service,
+  ServiceQuery,
+  ServiceSummary,
+  Testimonial,
+} from '../types'
 import { simulateRequest } from './mockUtils'
+import { filterAndSortServices } from './serviceQuery'
 
 // ---------- Hàm trợ giúp nội bộ ----------
 
@@ -43,6 +52,17 @@ export const api = {
           ...category,
           serviceCount: list.filter((s) => s.categoryId === category.id).length,
         }))
+    })
+  },
+
+  /**
+   * Danh sách dịch vụ theo điều kiện lọc/sắp xếp.
+   * Trả về `limit` dịch vụ đầu tiên + tổng số khớp (để biết còn "Xem thêm" không).
+   */
+  getServices(query: ServiceQuery): Promise<Paginated<ServiceSummary>> {
+    return simulateRequest(() => {
+      const matched = filterAndSortServices(visibleServices().map(toServiceSummary), query)
+      return { items: matched.slice(0, query.limit), total: matched.length }
     })
   },
 
