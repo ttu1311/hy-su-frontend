@@ -27,6 +27,7 @@ export function PhotoGrid({ images }: { images: ImageAsset[] }) {
                 alt={image.alt}
                 width={600}
                 height={450}
+                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
                 className="size-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
               />
             </button>

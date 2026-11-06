@@ -17,9 +17,21 @@
   --color-line: #e8ddd3; /* viền */
   --color-success: #2f7d4f;
   --color-danger: #b42318;
+  --color-zalo: #0068ff; /* màu Zalo – nền nút, chữ trắng (tương phản 4.8:1) */
+  --color-zalo-text: #0056d6; /* chữ Zalo trên nền sáng/kem – #0068ff chỉ đạt 4.4:1, chưa đủ 4.5:1 */
 
-  --font-heading: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: 'Playfair Display', 'Playfair Display Fallback', Georgia, serif;
+  --font-sans:
+    'Be Vietnam Pro', 'Be Vietnam Pro Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* Vùng nền tối (footer, hero, khối màu đỏ, lightbox): viền focus màu vàng sáng (tương phản ≥5:1) */
+@utility surface-dark {
+  --focus-ring: var(--color-gold-light);
+}
+/* Khối nền trắng nằm TRONG vùng tối (VD: ô tìm kiếm ở hero) → trả viền focus về màu đỏ */
+@utility surface-light {
+  --focus-ring: var(--color-primary);
 }
 
 /* Khung nội dung căn giữa, có lề hai bên – mobile 16px, tablet trở lên 24px */
@@ -48,9 +60,14 @@
     @apply font-heading text-balance;
   }
 
-  /* Viền focus rõ ràng khi dùng bàn phím (không hiện khi bấm chuột) */
+  /*
+   * Viền focus rõ ràng khi dùng bàn phím (không hiện khi bấm chuột).
+   * Màu lấy từ biến --focus-ring: mặc định đỏ (nền sáng); vùng nền tối đổi sang vàng sáng
+   * bằng class `surface-dark` – viền đỏ trên nền nâu/đỏ gần như không nhìn thấy.
+   */
   :focus-visible {
-    @apply outline-primary outline-2 outline-offset-2;
+    outline: 2px solid var(--focus-ring, var(--color-primary));
+    outline-offset: 2px;
   }
 
   /* Khoá cuộn trang phía sau khi menu (dialog) đang mở */

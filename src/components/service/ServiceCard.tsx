@@ -9,7 +9,22 @@ import { PriceDisplay } from './PriceDisplay'
  * lớp `after:absolute after:inset-0` kéo vùng bấm của link phủ kín thẻ.
  * Cách này giúp trình đọc màn hình chỉ đọc tiêu đề, không đọc cả thẻ như một link dài.
  */
-export function ServiceCard({ service }: { service: ServiceSummary }) {
+/** Thẻ rộng nhất: cả màn hình trừ lề 2×16px trên điện thoại, nửa màn hình ở tablet, ~400px trên máy tính */
+const CARD_IMAGE_SIZES = '(min-width: 1280px) 400px, (min-width: 640px) 50vw, calc(100vw - 2rem)'
+
+interface ServiceCardProps {
+  service: ServiceSummary
+  /** Thẻ đầu tiên của danh sách (nằm ngay đầu màn hình) → ảnh tải ngay, ưu tiên cao */
+  priority?: boolean
+  /** Khung ảnh rộng bao nhiêu trên từng màn hình (mặc định: lưới 1–2–3 cột) */
+  sizes?: string
+}
+
+export function ServiceCard({
+  service,
+  priority = false,
+  sizes = CARD_IMAGE_SIZES,
+}: ServiceCardProps) {
   const [cover] = service.images
 
   return (
@@ -21,6 +36,8 @@ export function ServiceCard({ service }: { service: ServiceSummary }) {
             alt={cover.alt}
             width={1200}
             height={900}
+            sizes={sizes}
+            priority={priority}
             className="size-full object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none"
           />
         )}

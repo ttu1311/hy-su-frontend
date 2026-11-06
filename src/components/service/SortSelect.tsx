@@ -10,7 +10,7 @@ export function SortSelect({
   onChange: (sort: ServiceSort) => void
 }) {
   return (
-    <label className="border-line focus-within:border-primary relative flex min-h-12 items-center gap-2 rounded-full border bg-white pr-3 pl-4">
+    <label className="border-line focus-within:border-primary focus-within:ring-primary relative flex min-h-12 items-center gap-2 rounded-full border bg-white pr-3 pl-4 focus-within:ring-1">
       <ArrowUpDown className="text-muted size-4 shrink-0" aria-hidden="true" />
       <span className="sr-only">Sắp xếp theo</span>
       <select

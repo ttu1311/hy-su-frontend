@@ -9,13 +9,20 @@ interface AlbumCardProps {
   /** 'large': chữ to hơn, dùng cho ô lớn ở trang chủ */
   size?: 'normal' | 'large'
   className?: string
+  /** Khung ảnh rộng bao nhiêu trên từng màn hình – để chọn cỡ ảnh (mặc định: lưới 2 cột) */
+  sizes?: string
 }
 
 /**
  * Ô album: ảnh bìa phủ kín, tên + địa điểm + số ảnh đè lên phía dưới.
  * Ô tự giãn theo khung cha (size-full) – nơi dùng tự quyết định tỉ lệ khung.
  */
-export function AlbumCard({ album, size = 'normal', className }: AlbumCardProps) {
+export function AlbumCard({
+  album,
+  size = 'normal',
+  className,
+  sizes = '(min-width: 640px) 50vw, 100vw',
+}: AlbumCardProps) {
   return (
     <Link
       to={`/album/${album.slug}`}
@@ -24,6 +31,9 @@ export function AlbumCard({ album, size = 'normal', className }: AlbumCardProps)
       <ImageWithFallback
         src={album.coverImage}
         alt=""
+        width={1200}
+        height={900}
+        sizes={sizes}
         className="size-full object-cover transition-transform duration-700 group-hover:scale-105 motion-reduce:transition-none"
       />
       <div

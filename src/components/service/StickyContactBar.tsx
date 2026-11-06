@@ -29,7 +29,7 @@ export function StickyContactBar({ consultHref }: { consultHref: string }) {
             href={BUSINESS.zaloUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex min-h-12 flex-col items-center justify-center rounded-xl text-xs font-semibold text-[#0068ff] hover:bg-[#0068ff]/10"
+            className="text-zalo-text hover:bg-zalo/10 flex min-h-12 flex-col items-center justify-center rounded-xl text-xs font-semibold"
           >
             <ZaloIcon className="size-6" />
             Zalo

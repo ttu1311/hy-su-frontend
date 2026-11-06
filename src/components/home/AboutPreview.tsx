@@ -15,6 +15,7 @@ export function AboutPreview() {
             alt={`Đội ngũ ${BUSINESS.name} chuẩn bị cho một lễ cưới`}
             width={900}
             height={1100}
+            sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, (min-width: 480px) 448px, 100vw"
             className="aspect-[4/5] w-full rounded-3xl object-cover shadow-lg lg:aspect-square"
           />
           {/* Khung viền vàng lệch phía sau ảnh – chi tiết trang trí */}

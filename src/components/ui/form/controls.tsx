@@ -9,7 +9,7 @@ import type { ComponentProps } from 'react'
  * Trạng thái lỗi đọc từ thuộc tính aria-invalid (FormField đã đặt) → class `aria-invalid:`.
  */
 const BASE =
-  'border-line focus:border-primary aria-invalid:border-danger aria-invalid:bg-danger/5 w-full rounded-xl border bg-white px-4 text-base outline-none transition-colors placeholder:text-muted/70 disabled:opacity-60'
+  'border-line focus:border-primary focus:ring-primary focus:ring-1 aria-invalid:border-danger aria-invalid:bg-danger/5 w-full rounded-xl border bg-white px-4 text-base outline-none transition-colors placeholder:text-muted disabled:opacity-60'
 
 export function Input({ className, ...props }: ComponentProps<'input'>) {
   return <input {...props} className={clsx(BASE, 'min-h-12', className)} />

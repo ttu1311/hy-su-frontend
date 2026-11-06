@@ -49,6 +49,7 @@ export function AboutPage() {
             alt={`Một lễ cưới do ${BUSINESS.name} thực hiện`}
             width={1200}
             height={800}
+            sizes="(min-width: 1280px) 600px, (min-width: 1024px) 50vw, 100vw"
             className="aspect-[3/2] w-full rounded-3xl object-cover shadow-lg"
           />
         </div>

@@ -27,7 +27,8 @@ export function ImageGallery({ images }: { images: ImageAsset[] }) {
       <button
         type="button"
         onClick={() => setLightboxIndex(selected)}
-        aria-label={`Phóng to ảnh ${selected + 1}: ${current.alt}`}
+        // Chứa đúng chữ đang hiện trên nút ("1 / 5") để người dùng điều khiển bằng giọng nói gọi được
+        aria-label={`Phóng to ảnh ${selected + 1} / ${images.length}: ${current.alt}`}
         aria-haspopup="dialog"
         className="group relative block aspect-[4/3] w-full overflow-hidden rounded-2xl"
       >
@@ -37,8 +38,8 @@ export function ImageGallery({ images }: { images: ImageAsset[] }) {
           alt={current.alt}
           width={1200}
           height={900}
-          loading="eager"
-          fetchPriority="high"
+          sizes="(min-width: 1280px) 700px, (min-width: 1024px) 55vw, 100vw"
+          priority
           className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
         />
         <span
@@ -69,6 +70,7 @@ export function ImageGallery({ images }: { images: ImageAsset[] }) {
                   alt=""
                   width={240}
                   height={180}
+                  sizes="(min-width: 1024px) 140px, 25vw"
                   className="size-full object-cover"
                 />
               </button>

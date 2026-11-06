@@ -1,0 +1,42 @@
+/*
+ * Font dự phòng có kích thước "khớp" font thật (Arial / Times New Roman được co giãn lại).
+ * Trong lúc font thật đang tải, chữ hiện bằng font dự phòng này; khi font thật tới, chữ đổi
+ * kiểu nhưng gần như không đổi chiều rộng/chiều cao dòng → trang không bị nhảy (CLS thấp).
+ * Số đo lấy bằng cách đo cùng một đoạn văn tiếng Việt ở cả hai font trong Chrome.
+ */
+@font-face {
+  font-family: 'Be Vietnam Pro Fallback';
+  font-weight: 400;
+  src: local('Arial'), local('ArialMT');
+  size-adjust: 108.34%;
+  ascent-override: 92.3%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Be Vietnam Pro Fallback';
+  font-weight: 700;
+  src: local('Arial Bold'), local('Arial-BoldMT');
+  size-adjust: 108.34%;
+  ascent-override: 92.3%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Playfair Display Fallback';
+  font-weight: 400;
+  src: local('Times New Roman'), local('TimesNewRomanPSMT');
+  size-adjust: 107.09%;
+  ascent-override: 100.85%;
+  descent-override: 23.35%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Playfair Display Fallback';
+  font-weight: 700;
+  src: local('Times New Roman Bold'), local('TimesNewRomanPS-BoldMT');
+  size-adjust: 107.09%;
+  ascent-override: 100.85%;
+  descent-override: 23.35%;
+  line-gap-override: 0%;
+}

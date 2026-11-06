@@ -31,7 +31,7 @@ export function CustomerContactButtons({
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`Nhắn Zalo cho ${name} – ${phone}`}
-        className={`${base} border-[#0068ff] text-[#0068ff] hover:bg-[#0068ff]/10`}
+        className={`${base} border-zalo text-zalo-text hover:bg-zalo/10`}
       >
         <ZaloIcon className="size-5" />
         Zalo

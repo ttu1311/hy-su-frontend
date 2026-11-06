@@ -8,7 +8,7 @@ import { ZaloIcon } from '../ui/SocialIcons'
 export function CallToAction() {
   return (
     <section aria-labelledby="cta-title" className="container-page py-14 md:py-20">
-      <div className="bg-primary relative overflow-hidden rounded-3xl p-8 text-white md:p-12">
+      <div className="bg-primary surface-dark relative overflow-hidden rounded-3xl p-8 text-white md:p-12">
         <CalendarHeart
           className="text-gold-light/15 absolute -right-6 -bottom-6 size-48 md:size-64"
           aria-hidden="true"

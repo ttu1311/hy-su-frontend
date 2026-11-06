@@ -35,7 +35,7 @@ export function FloatingContact({ hideOnMobile = false }: { hideOnMobile?: boole
           <ContactButton
             href={BUSINESS.zaloUrl}
             label="Chat Zalo"
-            className="bg-[#0068ff] text-white"
+            className="bg-zalo text-white"
             external
           >
             <ZaloIcon className="size-7" />

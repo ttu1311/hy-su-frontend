@@ -15,7 +15,12 @@ export class ApiError extends Error {
 const MIN_DELAY_MS = 300
 const MAX_DELAY_MS = 700
 
+/**
+ * Độ trễ giả chỉ bật khi chạy dev (để thấy trạng thái đang tải / khung xương).
+ * Bản build: dữ liệu nằm ngay trong trình duyệt, không có mạng thật → không bắt khách chờ vô ích.
+ */
 function randomDelay(): Promise<void> {
+  if (!import.meta.env.DEV) return Promise.resolve()
   const ms = MIN_DELAY_MS + Math.random() * (MAX_DELAY_MS - MIN_DELAY_MS)
   return new Promise((resolve) => setTimeout(resolve, ms))
 }
@@ -26,7 +31,7 @@ function shouldFail(): boolean {
 }
 
 /**
- * Bọc một hàm lấy dữ liệu: chờ 300–700ms (để thấy trạng thái loading),
+ * Bọc một hàm lấy dữ liệu: khi dev chờ 300–700ms (để thấy trạng thái loading),
  * có thể giả lỗi, và trả về BẢN SAO để component lỡ sửa cũng không hỏng dữ liệu gốc.
  */
 export async function simulateRequest<T>(getData: () => T): Promise<T> {

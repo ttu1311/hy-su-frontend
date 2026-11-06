@@ -16,7 +16,7 @@ export function Footer() {
   const categories = useAsync(() => api.getCategories(), [])
 
   return (
-    <footer className="bg-ink text-cream/85 mt-16">
+    <footer className="bg-ink surface-dark text-cream/85 mt-16">
       <div className="container-page grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.3fr]">
         <div className="space-y-4">
           <Logo tone="light" />

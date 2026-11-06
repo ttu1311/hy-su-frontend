@@ -51,7 +51,7 @@ export function ServiceSearchBox({ value, onSearch }: ServiceSearchBoxProps) {
         value={text}
         onChange={(e) => setText(e.target.value)}
         placeholder="Tìm dịch vụ, VD: cổng hoa, tráp…"
-        className="border-line focus:border-primary min-h-12 w-full rounded-full border bg-white pr-12 pl-12 outline-none [&::-webkit-search-cancel-button]:hidden"
+        className="border-line focus:border-primary focus:ring-primary min-h-12 w-full rounded-full border bg-white pr-12 pl-12 outline-none focus:ring-1 [&::-webkit-search-cancel-button]:hidden"
       />
       {text && (
         <button

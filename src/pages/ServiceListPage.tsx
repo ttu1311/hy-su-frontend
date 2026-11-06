@@ -127,6 +127,8 @@ export function ServiceListPage() {
           )}
 
           <div className="mt-6">
+            {/* Tiêu đề ẩn: giữ thứ tự h1 → h2 → h3 (tiêu đề thẻ dịch vụ là h3) cho trình đọc màn hình */}
+            <h2 className="sr-only">Danh sách dịch vụ</h2>
             {services.status === 'loading' && (
               <LoadingRegion label="Đang tải dịch vụ…" className={GRID}>
                 {Array.from({ length: 6 }, (_, i) => (
@@ -163,9 +165,9 @@ export function ServiceListPage() {
                       services.isFetching && 'pointer-events-none opacity-60',
                     )}
                   >
-                    {services.data.items.map((service) => (
+                    {services.data.items.map((service, index) => (
                       <li key={service.id}>
-                        <ServiceCard service={service} />
+                        <ServiceCard service={service} priority={index === 0} />
                       </li>
                     ))}
                   </ul>

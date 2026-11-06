@@ -5,27 +5,27 @@ import { lazy } from 'react'
  * Khách xem trang web không phải tải phần code quản trị → trang nhẹ hơn.
  * lazy() cần `export default`, nên đổi tên export thường thành default ngay tại đây.
  */
-export const DashboardLayout = lazy(() =>
+export const DashboardLayout = /* @__PURE__ */ lazy(() =>
   import('../../components/admin/DashboardLayout').then((m) => ({ default: m.DashboardLayout })),
 )
-export const AdminLoginPage = lazy(() =>
+export const AdminLoginPage = /* @__PURE__ */ lazy(() =>
   import('./AdminLoginPage').then((m) => ({ default: m.AdminLoginPage })),
 )
-export const AdminOverviewPage = lazy(() =>
+export const AdminOverviewPage = /* @__PURE__ */ lazy(() =>
   import('./AdminOverviewPage').then((m) => ({ default: m.AdminOverviewPage })),
 )
-export const AdminServicesPage = lazy(() =>
+export const AdminServicesPage = /* @__PURE__ */ lazy(() =>
   import('./AdminServicesPage').then((m) => ({ default: m.AdminServicesPage })),
 )
-export const AdminInquiriesPage = lazy(() =>
+export const AdminInquiriesPage = /* @__PURE__ */ lazy(() =>
   import('./AdminInquiriesPage').then((m) => ({ default: m.AdminInquiriesPage })),
 )
-export const AdminServiceEditorPage = lazy(() =>
+export const AdminServiceEditorPage = /* @__PURE__ */ lazy(() =>
   import('./AdminServiceEditorPage').then((m) => ({
     default: m.AdminServiceEditorPage,
   })),
 )
-export const AdminInquiryDetailPage = lazy(() =>
+export const AdminInquiryDetailPage = /* @__PURE__ */ lazy(() =>
   import('./AdminInquiryDetailPage').then((m) => ({
     default: m.AdminInquiryDetailPage,
   })),
@@ -39,9 +39,9 @@ export function AdminLoading() {
     </p>
   )
 }
-export const AdminAlbumsPage = lazy(() =>
+export const AdminAlbumsPage = /* @__PURE__ */ lazy(() =>
   import('./AdminAlbumsPage').then((m) => ({ default: m.AdminAlbumsPage })),
 )
-export const AdminAlbumEditorPage = lazy(() =>
+export const AdminAlbumEditorPage = /* @__PURE__ */ lazy(() =>
   import('./AdminAlbumEditorPage').then((m) => ({ default: m.AdminAlbumEditorPage })),
 )

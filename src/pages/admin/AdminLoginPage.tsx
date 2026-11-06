@@ -55,7 +55,6 @@ export function AdminLoginPage() {
   return (
     <div className="bg-blush/40 flex min-h-dvh items-center justify-center px-4 py-10">
       <title>{`Đăng nhập quản trị – ${BUSINESS.name}`}</title>
-      <meta name="robots" content="noindex, nofollow" />
 
       <main className="border-line w-full max-w-md rounded-3xl border bg-white p-6 shadow-sm md:p-8">
         <Logo />

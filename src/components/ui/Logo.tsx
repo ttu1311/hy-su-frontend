@@ -10,12 +10,7 @@ interface LogoProps {
 
 export function Logo({ tone = 'dark', onClick }: LogoProps) {
   return (
-    <Link
-      to="/"
-      onClick={onClick}
-      className="inline-flex items-center gap-2.5 rounded-md"
-      aria-label={`${BUSINESS.name} – về trang chủ`}
-    >
+    <Link to="/" onClick={onClick} className="inline-flex items-center gap-2.5 rounded-md">
       {/* Có ảnh logo trong BUSINESS.logo thì dùng ảnh, không thì dùng biểu tượng vẽ sẵn */}
       {BUSINESS.logo ? (
         <img src={BUSINESS.logo} alt="" className="size-9 shrink-0 object-contain md:size-10" />
@@ -40,6 +35,9 @@ export function Logo({ tone = 'dark', onClick }: LogoProps) {
           {BUSINESS.tagline}
         </span>
       </span>
+      {/* Tên gọi của link = chữ đang hiện + "về trang chủ" (không dùng aria-label để tên đọc ra
+          khớp với chữ nhìn thấy – người dùng điều khiển bằng giọng nói gọi đúng được) */}
+      <span className="sr-only">– về trang chủ</span>
     </Link>
   )
 }

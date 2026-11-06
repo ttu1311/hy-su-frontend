@@ -45,7 +45,11 @@ export function ServiceCarousel() {
               label="Dịch vụ được yêu thích"
               itemClassName={SLIDE_WIDTH}
               items={services.data.map((service) => (
-                <ServiceCard key={service.id} service={service} />
+                <ServiceCard
+                  key={service.id}
+                  service={service}
+                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 78vw"
+                />
               ))}
             />
           ))}

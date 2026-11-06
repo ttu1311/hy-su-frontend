@@ -4,21 +4,55 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#8C1C2B" />
-    <!-- Thẻ meta description do từng trang tự khai báo (React 19 tự đưa lên <head>) -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title data-default>Hỷ Sự – Dịch vụ cưới hỏi trọn gói</title>
 
-    <!-- Font hỗ trợ tiếng Việt: Playfair Display (tiêu đề) + Be Vietnam Pro (nội dung) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+    <!--
+      Mô tả + Open Graph CHUNG cho cả trang.
+      Zalo, Facebook, Messenger… khi tạo ảnh xem trước KHÔNG chạy JavaScript, nên chỉ đọc
+      được những thẻ có sẵn trong file này – mọi đường link gửi đi đều hiện cùng một ảnh/tiêu đề.
+      (Google thì có chạy JS: mỗi trang tự khai báo <title>/<meta description> riêng, và các thẻ
+      có data-default ở đây được gỡ khi app khởi động – xem src/main.tsx.)
+      %SITE_URL% được thay bằng địa chỉ thật lúc build – xem vite.config.ts.
+    -->
+    <meta
+      name="description"
+      content="Hỷ Sự lo trọn gói ngày vui của bạn: cổng hoa, trang trí gia tiên, tráp lễ, rạp cưới, xe hoa, chụp ảnh, trang điểm, MC và ban nhạc. Bảng giá rõ ràng, tư vấn miễn phí."
+      data-default
     />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hỷ Sự" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:title" content="Hỷ Sự – Dịch vụ cưới hỏi trọn gói" />
+    <meta
+      property="og:description"
+      content="Cổng hoa, bàn thờ gia tiên, tráp lễ, rạp cưới, xe hoa, chụp ảnh, MC… Bảng giá rõ ràng, tư vấn miễn phí."
+    />
+    <meta property="og:image" content="%SITE_URL%/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Hỷ Sự – Dịch vụ cưới hỏi trọn gói" />
+    <meta name="twitter:card" content="summary_large_image" />
 
-    <title>Hỷ Sự – Dịch vụ cưới hỏi trọn gói</title>
+    <!-- Icon: trình duyệt (svg/ico), màn hình chính iPhone (apple-touch-icon), Android (manifest) -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32 48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!--
+      Ảnh demo lấy từ picsum.photos (chuyển hướng sang fastly.picsum.photos): mở kết nối sẵn
+      để ảnh đầu trang tải sớm hơn. Khi đã thay bằng ảnh thật trong public/images/ thì xoá 2 dòng này.
+    -->
+    <link rel="preconnect" href="https://picsum.photos" />
+    <link rel="preconnect" href="https://fastly.picsum.photos" />
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <p style="padding: 2rem; text-align: center">
+        Trang web cần bật JavaScript. Gọi hotline hoặc nhắn Zalo để được tư vấn.
+      </p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

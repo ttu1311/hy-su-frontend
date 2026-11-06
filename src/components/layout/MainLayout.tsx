@@ -1,8 +1,9 @@
-import { useEffect } from 'react'
+import { Suspense, useEffect } from 'react'
 import { matchPath, Outlet, useLocation } from 'react-router'
 import { FloatingContact } from './FloatingContact'
 import { Footer } from './Footer'
 import { Header } from './Header'
+import { SkipLink } from '../ui/SkipLink'
 
 /** Khung chung cho các trang công khai: header + nội dung + footer */
 export function MainLayout() {
@@ -15,16 +16,19 @@ export function MainLayout() {
 
   return (
     <div className="flex min-h-dvh flex-col">
-      {/* Link ẩn, chỉ hiện khi bấm Tab: giúp người dùng bàn phím bỏ qua menu */}
-      <a
-        href="#main"
-        className="bg-primary sr-only z-50 rounded-md px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
-      >
-        Bỏ qua đến nội dung chính
-      </a>
+      <SkipLink targetId="main" />
       <Header />
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
-        <Outlet />
+        {/* Trang tải lười (VD: /tu-van) – giữ chỗ cao bằng nửa màn hình để footer không nhảy */}
+        <Suspense
+          fallback={
+            <p role="status" className="text-muted min-h-[60vh] py-20 text-center">
+              Đang tải…
+            </p>
+          }
+        >
+          <Outlet />
+        </Suspense>
       </main>
       <Footer />
       {/* Trang chi tiết dịch vụ có thanh liên hệ riêng ở đáy màn hình điện thoại */}

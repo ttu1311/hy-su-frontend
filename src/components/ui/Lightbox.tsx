@@ -90,7 +90,7 @@ export function Lightbox({ images, index, onIndexChange, onClose }: LightboxProp
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose()
       }}
-      className="lightbox m-0 h-dvh max-h-none w-screen max-w-none bg-black/92 p-0 text-white backdrop:bg-black/80"
+      className="lightbox surface-dark m-0 h-dvh max-h-none w-screen max-w-none bg-black/92 p-0 text-white backdrop:bg-black/80"
     >
       {image && (
         <div

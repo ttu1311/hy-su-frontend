@@ -14,7 +14,7 @@ export function Header() {
   return (
     <>
       {/* Thanh thông tin trên cùng – chỉ hiện từ tablet trở lên, cuộn đi theo trang */}
-      <div className="bg-primary hidden text-sm text-white md:block">
+      <div className="bg-primary surface-dark hidden text-sm text-white md:block">
         <div className="container-page flex h-9 items-center justify-between">
           <p>
             {BUSINESS.tagline} tại {BUSINESS.serviceAreas.slice(0, 3).join(', ')} và lân cận

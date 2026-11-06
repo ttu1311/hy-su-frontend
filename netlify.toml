@@ -1,0 +1,29 @@
+# Cấu hình Netlify – xem README, mục "Deploy lên Netlify".
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# SPA: mọi đường dẫn (VD: /dich-vu/cong-hoa-tuoi) đều trả về index.html để React Router xử lý.
+# Không có dòng này, tải lại trang (F5) ở /dich-vu/abc sẽ ra lỗi 404 của Netlify.
+# File có thật (ảnh, JS, robots.txt, sitemap.xml) vẫn được trả bình thường vì Netlify ưu tiên file thật.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# File trong /assets/ có mã băm trong tên (VD: index-CO5Vtavn.css) → lưu đệm 1 năm
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"

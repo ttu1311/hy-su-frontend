@@ -73,7 +73,7 @@ export function InquiryPage() {
         </div>
 
         <aside aria-labelledby="contact-aside-title" className="space-y-6">
-          <div className="bg-primary rounded-3xl p-6 text-white">
+          <div className="bg-primary surface-dark rounded-3xl p-6 text-white">
             <h2 id="contact-aside-title" className="text-xl font-bold">
               Cần tư vấn ngay?
             </h2>

@@ -14,6 +14,7 @@ import { BUSINESS } from '../../constants/business'
 import { useAuth } from '../../hooks/useAuth'
 import { Drawer } from '../ui/Drawer'
 import { Logo } from '../ui/Logo'
+import { SkipLink } from '../ui/SkipLink'
 
 const ADMIN_NAV = [
   { to: '/quan-tri', label: 'Tổng quan', icon: LayoutDashboard, end: true },
@@ -37,14 +38,7 @@ export function DashboardLayout() {
 
   return (
     <div className="bg-cream min-h-dvh lg:grid lg:grid-cols-[17.5rem_1fr]">
-      {/* Khu quản trị không cần xuất hiện trên Google */}
-      <meta name="robots" content="noindex, nofollow" />
-      <a
-        href="#admin-main"
-        className="bg-primary sr-only z-50 rounded-md px-4 py-2 text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
-      >
-        Bỏ qua đến nội dung chính
-      </a>
+      <SkipLink targetId="admin-main" />
 
       <aside className="border-line hidden border-r bg-white lg:block">
         <div className="sticky top-0 flex h-dvh flex-col p-5">

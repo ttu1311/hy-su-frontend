@@ -15,7 +15,10 @@ export function AlbumGrid() {
   const albums = useAsync(() => api.getAlbums(5), [])
 
   return (
-    <section aria-labelledby="albums-title" className="bg-ink text-cream py-14 md:py-20">
+    <section
+      aria-labelledby="albums-title"
+      className="bg-ink surface-dark text-cream py-14 md:py-20"
+    >
       <div className="container-page">
         <SectionHeading
           id="albums-title"
@@ -49,7 +52,15 @@ export function AlbumGrid() {
             <ul className={GRID}>
               {albums.data.map((album, index) => (
                 <li key={album.id} className={TILE_SIZE(index)}>
-                  <AlbumCard album={album} size={index === 0 ? 'large' : 'normal'} />
+                  <AlbumCard
+                    album={album}
+                    size={index === 0 ? 'large' : 'normal'}
+                    sizes={
+                      index === 0
+                        ? '(min-width: 768px) 50vw, 100vw'
+                        : '(min-width: 768px) 25vw, 50vw'
+                    }
+                  />
                 </li>
               ))}
             </ul>
