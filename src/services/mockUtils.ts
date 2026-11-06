@@ -2,9 +2,13 @@
 
 /** Lỗi trả về từ lớp api – `message` đã là tiếng Việt, hiện thẳng cho người dùng được */
 export class ApiError extends Error {
-  constructor(message: string) {
+  /** Mã lỗi để code phân biệt các trường hợp (VD: 'QUOTA_EXCEEDED' = bộ nhớ trình duyệt đầy) */
+  readonly code?: string
+
+  constructor(message: string, code?: string) {
     super(message)
     this.name = 'ApiError'
+    this.code = code
   }
 }
 

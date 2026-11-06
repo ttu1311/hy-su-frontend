@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Inquiry, InquiryStatus, Service } from '../types'
 import {
+  assertSlugAvailable,
   changeInquiryStatus,
   countInquiriesByStatus,
   removeService,
@@ -78,5 +79,22 @@ describe('ẩn/hiện, xoá dịch vụ', () => {
   it('báo lỗi khi id không tồn tại', () => {
     expect(() => setServiceVisibility(services, 'x', false)).toThrow()
     expect(() => removeService(services, 'x')).toThrow()
+  })
+})
+
+describe('assertSlugAvailable', () => {
+  const services = [
+    { id: 's1', slug: 'cong-hoa' },
+    { id: 's2', slug: 'trap-le' },
+  ] as Service[]
+
+  it('slug trùng dịch vụ khác → lỗi', () => {
+    expect(() => assertSlugAvailable(services, 'trap-le')).toThrow('đã dùng')
+    expect(() => assertSlugAvailable(services, 'trap-le', 's1')).toThrow('đã dùng')
+  })
+
+  it('slug mới, hoặc giữ nguyên slug của chính nó khi sửa → được', () => {
+    expect(() => assertSlugAvailable(services, 'xe-cuoi')).not.toThrow()
+    expect(() => assertSlugAvailable(services, 'cong-hoa', 's1')).not.toThrow()
   })
 })

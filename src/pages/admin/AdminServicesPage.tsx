@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import { ExternalLink, Eye, EyeOff, Trash2 } from 'lucide-react'
+import { ExternalLink, Eye, EyeOff, Pencil, Plus, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
 import { AdminPageHeader } from '../../components/admin/AdminPageHeader'
@@ -59,7 +59,16 @@ export function AdminServicesPage() {
       <title>{`Dịch vụ – Quản trị ${BUSINESS.name}`}</title>
       <AdminPageHeader
         title="Dịch vụ"
-        description="Ẩn dịch vụ để tạm không cho khách thấy; xoá là xoá hẳn. Thêm/sửa dịch vụ sẽ có ở phase sau."
+        description="Ẩn dịch vụ để tạm không cho khách thấy; xoá là xoá hẳn."
+        actions={
+          <Link
+            to="/quan-tri/dich-vu/moi"
+            className="bg-primary hover:bg-primary-dark inline-flex min-h-11 items-center gap-2 rounded-full px-5 font-semibold text-white"
+          >
+            <Plus className="size-4" aria-hidden="true" />
+            Thêm dịch vụ
+          </Link>
+        }
       />
 
       {/* Bộ lọc dạng tab, lưu trên URL (?loc=dang-an) */}
@@ -216,6 +225,14 @@ function ServiceRow({
             Xem
           </Link>
         )}
+        <Link
+          to={`/quan-tri/dich-vu/${service.id}/sua`}
+          aria-label={`Sửa “${service.title}”`}
+          className="border-line hover:border-primary inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3 text-sm"
+        >
+          <Pencil className="size-4" aria-hidden="true" />
+          Sửa
+        </Link>
         <button
           type="button"
           onClick={onToggle}

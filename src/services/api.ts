@@ -24,11 +24,13 @@ import type {
   PriceListSection,
   Service,
   ServiceDetail,
+  ServiceInput,
   ServiceQuery,
   ServiceSummary,
   Testimonial,
 } from '../types'
 import {
+  assertSlugAvailable,
   changeInquiryStatus,
   countInquiriesByStatus,
   removeService,
@@ -38,7 +40,14 @@ import { clearSession, createSession, readSession, saveSession, verifyCredential
 import { readServices, resetServices, writeServices } from './mockDb'
 import { ApiError, simulateRequest } from './mockUtils'
 import { filterAndSortServices, groupServicesByCategory, pickRelatedServices } from './serviceQuery'
-import { readJson, readList, STORAGE_KEYS, writeList } from './storage'
+import {
+  measureStorageUsage,
+  readJson,
+  readList,
+  STORAGE_KEYS,
+  STORAGE_QUOTA_CHARS,
+  writeList,
+} from './storage'
 
 // ---------- Hàm trợ giúp nội bộ ----------
 
@@ -197,6 +206,21 @@ function requireAdmin(): AdminSession {
   return session
 }
 
+/** Lưu bảng dịch vụ; bộ nhớ đầy thì đổi sang lời nhắn dành cho quản trị (kèm cách xử lý) */
+function saveServicesOrExplain(list: Service[]): void {
+  try {
+    writeServices(list)
+  } catch (error) {
+    if (error instanceof ApiError && error.code === 'QUOTA_EXCEEDED') {
+      throw new ApiError(
+        'Bộ nhớ trình duyệt đã đầy nên chưa lưu được (đa số trình duyệt chỉ cho khoảng 5MB mỗi trang web). Hãy bớt số ảnh, hoặc xoá ảnh/dịch vụ cũ không dùng rồi lưu lại.',
+        'QUOTA_EXCEEDED',
+      )
+    }
+    throw error
+  }
+}
+
 function readInquiries(): Inquiry[] {
   return readList<Inquiry>(STORAGE_KEYS.inquiries)
 }
@@ -265,6 +289,51 @@ export const adminApi = {
       requireAdmin()
       writeServices(removeService(readServices(), id))
     })
+  },
+
+  /** Một dịch vụ (kể cả đang ẩn) để nạp vào form sửa; null nếu không có */
+  getService(id: string): Promise<Service | null> {
+    return simulateRequest(() => {
+      requireAdmin()
+      return readServices().find((s) => s.id === id) ?? null
+    })
+  },
+
+  /** Thêm dịch vụ mới. Trả về dịch vụ đã lưu (có id, ngày tạo) */
+  createService(input: ServiceInput): Promise<Service> {
+    return simulateRequest(() => {
+      requireAdmin()
+      const services = readServices()
+      assertSlugAvailable(services, input.slug)
+      const now = new Date().toISOString()
+      const service: Service = {
+        ...input,
+        id: `svc-${crypto.randomUUID().slice(0, 8)}`,
+        createdAt: now,
+        updatedAt: now,
+      }
+      saveServicesOrExplain([service, ...services])
+      return service
+    })
+  },
+
+  /** Sửa dịch vụ: thay toàn bộ nội dung, giữ id và ngày tạo */
+  updateService(id: string, input: ServiceInput): Promise<Service> {
+    return simulateRequest(() => {
+      requireAdmin()
+      const services = readServices()
+      const existing = services.find((s) => s.id === id)
+      if (!existing) throw new ApiError('Không tìm thấy dịch vụ (có thể đã bị xoá).')
+      assertSlugAvailable(services, input.slug, id)
+      const updated: Service = { ...existing, ...input, updatedAt: new Date().toISOString() }
+      saveServicesOrExplain(services.map((s) => (s.id === id ? updated : s)))
+      return updated
+    })
+  },
+
+  /** Dung lượng localStorage đã dùng (ước tính) – để quản trị biết còn chỗ lưu ảnh không */
+  getStorageUsage(): { usedChars: number; quotaChars: number } {
+    return { usedChars: measureStorageUsage(), quotaChars: STORAGE_QUOTA_CHARS }
   },
 
   /** Xoá mọi thay đổi dịch vụ của quản trị, quay về dữ liệu mẫu trong src/data */

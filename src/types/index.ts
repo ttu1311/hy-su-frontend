@@ -79,6 +79,9 @@ export interface Service {
   updatedAt: string
 }
 
+/** Dữ liệu gửi cho api khi thêm/sửa dịch vụ (id, ngày tạo/sửa do api tự thêm) */
+export type ServiceInput = Omit<Service, 'id' | 'createdAt' | 'updatedAt'>
+
 // ---------- Album, cảm nhận ----------
 
 export interface Album {

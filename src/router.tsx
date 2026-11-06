@@ -1,5 +1,5 @@
-import { lazy, Suspense } from 'react'
-import { Route, Routes } from 'react-router'
+import { Suspense } from 'react'
+import { createBrowserRouter, createRoutesFromElements, Route } from 'react-router'
 import { RequireAuth } from './components/auth/RequireAuth'
 import { MainLayout } from './components/layout/MainLayout'
 import { AboutPage } from './pages/AboutPage'
@@ -11,49 +11,25 @@ import { NotFoundPage } from './pages/NotFoundPage'
 import { PriceListPage } from './pages/PriceListPage'
 import { ServiceDetailPage } from './pages/ServiceDetailPage'
 import { ServiceListPage } from './pages/ServiceListPage'
-
-/*
- * Khu quản trị tải "lười" (lazy): code của nó tách thành file JS riêng, chỉ tải khi vào /quan-tri.
- * Khách xem trang web không phải tải phần code quản trị → trang nhẹ hơn.
- * lazy() cần `export default`, nên đổi tên export thường thành default ngay tại đây.
- */
-const DashboardLayout = lazy(() =>
-  import('./components/admin/DashboardLayout').then((m) => ({ default: m.DashboardLayout })),
-)
-const AdminLoginPage = lazy(() =>
-  import('./pages/admin/AdminLoginPage').then((m) => ({ default: m.AdminLoginPage })),
-)
-const AdminOverviewPage = lazy(() =>
-  import('./pages/admin/AdminOverviewPage').then((m) => ({ default: m.AdminOverviewPage })),
-)
-const AdminServicesPage = lazy(() =>
-  import('./pages/admin/AdminServicesPage').then((m) => ({ default: m.AdminServicesPage })),
-)
-const AdminInquiriesPage = lazy(() =>
-  import('./pages/admin/AdminInquiriesPage').then((m) => ({ default: m.AdminInquiriesPage })),
-)
-const AdminInquiryDetailPage = lazy(() =>
-  import('./pages/admin/AdminInquiryDetailPage').then((m) => ({
-    default: m.AdminInquiryDetailPage,
-  })),
-)
-
-/** Hiện trong lúc tải file JS của khu quản trị */
-function AdminLoading() {
-  return (
-    <p role="status" className="text-muted p-8 text-center">
-      Đang tải khu quản trị…
-    </p>
-  )
-}
+import {
+  AdminInquiriesPage,
+  AdminInquiryDetailPage,
+  AdminLoading,
+  AdminLoginPage,
+  AdminOverviewPage,
+  AdminServiceEditorPage,
+  AdminServicesPage,
+  DashboardLayout,
+} from './pages/admin/lazyAdminPages'
 
 /**
- * Khai báo route theo kiểu "declarative" của React Router:
- * <Route> lồng nhau → các trang con hiển thị trong <Outlet /> của layout cha.
+ * Khai báo route bằng JSX rồi tạo "data router" (createBrowserRouter).
+ * Dùng data router (thay cho <BrowserRouter> trước đây) để có useBlocker – chặn rời trang
+ * khi form còn thay đổi chưa lưu. Cách khai báo <Route> lồng nhau vẫn y như cũ.
  */
-export default function App() {
-  return (
-    <Routes>
+export const router = createBrowserRouter(
+  createRoutesFromElements(
+    <>
       {/* Trang công khai: header + footer + nút liên hệ nổi */}
       <Route element={<MainLayout />}>
         <Route index element={<HomePage />} />
@@ -89,10 +65,13 @@ export default function App() {
       >
         <Route index element={<AdminOverviewPage />} />
         <Route path="dich-vu" element={<AdminServicesPage />} />
+        {/* Thêm mới và sửa dùng CHUNG một trang/form */}
+        <Route path="dich-vu/moi" element={<AdminServiceEditorPage />} />
+        <Route path="dich-vu/:serviceId/sua" element={<AdminServiceEditorPage />} />
         <Route path="yeu-cau" element={<AdminInquiriesPage />} />
         <Route path="yeu-cau/:inquiryId" element={<AdminInquiryDetailPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
-    </Routes>
-  )
-}
+    </>,
+  ),
+)

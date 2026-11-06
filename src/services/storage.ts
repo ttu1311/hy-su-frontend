@@ -30,11 +30,15 @@ export function writeJson(key: string, value: unknown): void {
     window.localStorage.setItem(key, JSON.stringify(value))
   } catch (error) {
     const isQuotaError = error instanceof DOMException && error.name === 'QuotaExceededError'
-    throw new ApiError(
-      isQuotaError
-        ? 'Bộ nhớ trình duyệt đã đầy, không lưu được. Vui lòng gọi hotline để được hỗ trợ.'
-        : 'Trình duyệt đang chặn lưu dữ liệu (có thể do chế độ ẩn danh). Vui lòng gọi hotline.',
-    )
+    throw isQuotaError
+      ? new ApiError(
+          'Bộ nhớ trình duyệt đã đầy, không lưu được. Vui lòng gọi hotline để được hỗ trợ.',
+          'QUOTA_EXCEEDED',
+        )
+      : new ApiError(
+          'Trình duyệt đang chặn lưu dữ liệu (có thể do chế độ ẩn danh). Vui lòng gọi hotline.',
+          'STORAGE_BLOCKED',
+        )
   }
 }
 
@@ -43,6 +47,29 @@ export function removeKey(key: string): void {
     window.localStorage.removeItem(key)
   } catch {
     // Không xoá được cũng không sao – lần đọc sau vẫn kiểm tra hạn/định dạng
+  }
+}
+
+/**
+ * Mức tham khảo: đa số trình duyệt cho localStorage khoảng 5 triệu ký tự mỗi trang web
+ * (mỗi trình duyệt một khác – có nơi cho nhiều hơn). Chỉ dùng để hiển thị, không phải giới hạn thật.
+ */
+export const STORAGE_QUOTA_CHARS = 5 * 1024 * 1024
+
+/**
+ * Ước lượng dung lượng localStorage trang web đang dùng (tính theo số ký tự của khoá + giá trị).
+ * Ảnh lưu dạng base64 toàn ký tự ASCII nên 1 ký tự ≈ 1 byte.
+ */
+export function measureStorageUsage(): number {
+  try {
+    let total = 0
+    for (let i = 0; i < window.localStorage.length; i++) {
+      const key = window.localStorage.key(i) ?? ''
+      total += key.length + (window.localStorage.getItem(key)?.length ?? 0)
+    }
+    return total
+  } catch {
+    return 0
   }
 }
 

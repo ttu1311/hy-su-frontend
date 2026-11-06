@@ -45,6 +45,13 @@ export function setServiceVisibility(
   )
 }
 
+/** Đường dẫn (slug) không được trùng với dịch vụ khác (trừ chính nó khi đang sửa) */
+export function assertSlugAvailable(services: Service[], slug: string, exceptId?: string): void {
+  if (services.some((s) => s.slug === slug && s.id !== exceptId)) {
+    throw new ApiError('Đường dẫn này đã dùng cho dịch vụ khác.', 'SLUG_TAKEN')
+  }
+}
+
 export function removeService(services: Service[], id: string): Service[] {
   if (!services.some((s) => s.id === id)) throw new ApiError('Không tìm thấy dịch vụ.')
   return services.filter((service) => service.id !== id)

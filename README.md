@@ -100,6 +100,7 @@ Vào `/quan-tri`. Khi chạy `npm run dev`, trang đăng nhập hiện sẵn tà
 > - Email và mật khẩu nằm trong mã nguồn, nên bị đóng gói vào file JavaScript gửi cho mọi khách truy cập; ai mở DevTools cũng đọc được.
 > - "Phiên đăng nhập" chỉ là một đoạn JSON trong `localStorage`. Ai tự ghi một đoạn giống vậy là vào được khu quản trị.
 > - Dữ liệu (dịch vụ đã sửa, yêu cầu tư vấn) chỉ nằm trong **trình duyệt đang dùng**: máy khác, trình duyệt khác hoặc chế độ ẩn danh sẽ không thấy.
+> - Ảnh tải lên được nén (cạnh dài 1200px, WebP chất lượng 0.8, mỗi ảnh ~100–300KB) rồi lưu dạng chữ (base64) trong localStorage. Đa số trình duyệt chỉ cho khoảng **5MB** mỗi trang web – tức vài chục ảnh. Bộ nhớ đầy thì form báo lỗi và không mất dữ liệu đang nhập. Khi có backend, ảnh sẽ lưu trên dịch vụ lưu trữ (S3/Cloudinary…).
 >
 > Khi làm backend: server kiểm tra mật khẩu (đã băm), cấp cookie phiên `HttpOnly`, và **kiểm tra phiên ở mọi API quản trị** (từ chối bằng HTTP 401). Phía frontend chỉ dùng phiên để quyết định hiện trang nào.
 
@@ -109,8 +110,8 @@ Muốn bỏ hết dữ liệu thử: DevTools → Application → Local Storage 
 
 ```
 src/
-├─ main.tsx              # Điểm khởi động: React + BrowserRouter
-├─ App.tsx               # Khai báo các route
+├─ main.tsx              # Điểm khởi động: React + RouterProvider
+├─ router.tsx            # Khai báo các route (data router)
 ├─ index.css             # Tailwind + bảng màu, font (@theme)
 ├─ types/                # Kiểu dữ liệu: Service, Provider, PriceOption...
 ├─ data/                 # Dữ liệu mẫu (mock) – chỉ lớp api được đọc
@@ -157,5 +158,6 @@ Font: **Playfair Display** cho tiêu đề và **Be Vietnam Pro** cho nội dung
 - [x] **Phase 5:** bảng giá (tính từ dữ liệu dịch vụ), album + chi tiết album (lightbox), trang giới thiệu
 - [x] **Phase 6:** form tư vấn (react-hook-form + zod), điền sẵn dịch vụ/gói từ URL, lưu yêu cầu vào localStorage, màn hình cảm ơn
 - [x] **Phase 7a:** khu quản trị phần 1 – đăng nhập demo, chặn route, tổng quan, ẩn/hiện/xoá dịch vụ, quản lý yêu cầu tư vấn
-- [ ] **Phase 7b–8:** thêm/sửa dịch vụ (giá 5 kiểu), upload ảnh, quản lý album
+- [x] **Phase 7b:** form thêm/sửa dịch vụ: giá 5 kiểu (gói thêm/xoá/sắp xếp), upload ảnh có nén, cảnh báo rời trang khi chưa lưu
+- [ ] **Phase 8:** quản lý album
 - [ ] **Phase 9:** hoàn thiện, deploy
