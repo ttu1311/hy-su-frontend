@@ -28,7 +28,7 @@ export function Logo({ tone = 'dark', onClick }: LogoProps) {
         </span>
         <span
           className={clsx(
-            'mt-1 text-[0.65rem] font-medium tracking-[0.2em] uppercase',
+            'mt-1 text-[0.65rem] font-medium tracking-[0.2em] whitespace-nowrap uppercase',
             tone === 'dark' ? 'text-muted' : 'text-cream/70',
           )}
         >

@@ -42,7 +42,7 @@ export function Header() {
                     end={item.to === '/'}
                     className={({ isActive }) =>
                       clsx(
-                        'rounded-full px-4 py-2 text-[0.95rem] font-medium transition-colors',
+                        'rounded-full px-3 py-2 text-[0.95rem] font-medium whitespace-nowrap transition-colors xl:px-4',
                         isActive ? 'bg-blush text-primary' : 'hover:text-primary',
                       )
                     }
@@ -57,13 +57,13 @@ export function Header() {
           <div className="flex items-center gap-2">
             <Link
               to="/dang-nhap"
-              className="hover:text-primary hidden min-h-11 items-center rounded-full px-4 font-medium md:inline-flex"
+              className="hover:text-primary hidden min-h-11 items-center rounded-full px-3 font-medium whitespace-nowrap md:inline-flex xl:px-4"
             >
               Đăng nhập
             </Link>
             <Link
               to="/kenh-ncc/dich-vu/moi"
-              className="bg-primary hover:bg-primary-dark hidden min-h-11 items-center rounded-full px-5 font-semibold text-white shadow-sm transition-colors md:inline-flex"
+              className="bg-primary hover:bg-primary-dark hidden min-h-11 items-center rounded-full px-5 font-semibold whitespace-nowrap text-white shadow-sm transition-colors md:inline-flex"
             >
               Đăng dịch vụ
             </Link>

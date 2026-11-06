@@ -14,7 +14,16 @@ export default function App() {
       <Route element={<MainLayout />}>
         <Route index element={<HomePage />} />
         <Route path="dich-vu" element={<PlaceholderPage title="Dịch vụ" />} />
+        <Route path="dich-vu/:serviceSlug" element={<PlaceholderPage title="Chi tiết dịch vụ" />} />
+        <Route
+          path="danh-muc/:categorySlug"
+          element={<PlaceholderPage title="Danh mục dịch vụ" />}
+        />
         <Route path="nha-cung-cap" element={<PlaceholderPage title="Nhà cung cấp" />} />
+        <Route
+          path="nha-cung-cap/:providerSlug"
+          element={<PlaceholderPage title="Hồ sơ nhà cung cấp" />}
+        />
         <Route path="bang-gia" element={<PlaceholderPage title="Bảng giá" />} />
         <Route path="tu-van" element={<PlaceholderPage title="Tư vấn" />} />
         <Route path="dang-nhap" element={<PlaceholderPage title="Đăng nhập" />} />

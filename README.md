@@ -61,6 +61,8 @@ npm run dev -- --host
 
 Rồi mở địa chỉ `Network: http://192.168.x.x:5173` hiện trong terminal bằng điện thoại.
 
+**Thử trạng thái lỗi:** mở http://localhost:5173/?mockError=1. Mọi lời gọi dữ liệu sẽ báo lỗi, kèm nút "Thử lại".
+
 ## Các lệnh
 
 | Lệnh              | Tác dụng                                                     |
@@ -80,10 +82,20 @@ src/
 ├─ main.tsx              # Điểm khởi động: React + BrowserRouter
 ├─ App.tsx               # Khai báo các route
 ├─ index.css             # Tailwind + bảng màu, font (@theme)
-├─ constants/site.ts     # Tên sàn, hotline, Zalo, menu (số liệu GIẢ)
+├─ types/                # Kiểu dữ liệu: Service, Provider, PriceOption...
+├─ data/                 # Dữ liệu mẫu (mock) – chỉ lớp api được đọc
+├─ services/
+│  ├─ api.ts             # CỔNG DUY NHẤT lấy dữ liệu (sau này thay bằng fetch)
+│  └─ mockUtils.ts       # Giả độ trễ 300–700ms, giả lỗi bằng ?mockError=1
+├─ hooks/useAsync.ts     # Trạng thái loading / success / error khi tải dữ liệu
+├─ utils/                # formatPrice, formatRating, formatDate
+├─ constants/            # Tên sàn, hotline, menu, đơn vị giá (số liệu GIẢ)
 ├─ components/
-│  ├─ layout/            # MainLayout, Header, MobileMenu, Footer
-│  └─ ui/                # Component dùng chung: Logo, icon mạng xã hội
+│  ├─ layout/            # MainLayout, Header, MobileMenu, Footer, FloatingContact
+│  ├─ ui/                # Dùng chung: Skeleton, EmptyState, ErrorState, RatingStars...
+│  ├─ service/           # PriceDisplay, ServiceCard
+│  ├─ provider/          # ProviderCard
+│  └─ home/              # 8 section của trang chủ
 └─ pages/                # Mỗi file là một trang
 ```
 
@@ -105,7 +117,7 @@ Font: **Playfair Display** cho tiêu đề và **Be Vietnam Pro** cho nội dung
 ## Tiến độ
 
 - [x] **Phase 1a:** dựng dự án, Tailwind, màu/font, Header + menu mobile, Footer, trang chủ tạm
-- [ ] **Phase 1b:** types, dữ liệu mock, lớp api, trang chủ đủ 8 section
+- [x] **Phase 1b:** types, dữ liệu mock, lớp api, trang chủ đủ 8 section, nút liên hệ nổi
 - [ ] **Phase 2:** danh sách dịch vụ + lọc/sắp xếp
 - [ ] **Phase 3:** chi tiết dịch vụ + hồ sơ nhà cung cấp
 - [ ] **Phase 4:** form tư vấn + nút liên hệ

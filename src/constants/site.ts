@@ -11,6 +11,7 @@ export const SITE = {
   hotline: '0900 000 000',
   hotlineHref: `tel:${HOTLINE_DIGITS}`,
   zaloUrl: `https://zalo.me/${HOTLINE_DIGITS}`,
+  messengerUrl: 'https://m.me/',
   email: 'hotro@hysu.example',
   address: 'Hà Nội, Việt Nam',
   social: {

@@ -74,7 +74,7 @@ export function Footer() {
       </div>
 
       <div className="border-cream/15 border-t">
-        <div className="container-page text-cream/70 flex flex-col gap-1 py-5 text-xs sm:flex-row sm:justify-between">
+        <div className="container-page text-cream/70 flex flex-col gap-1 pt-5 pb-24 text-xs sm:flex-row sm:justify-between md:pr-24 md:pb-5">
           <p>
             © {CURRENT_YEAR} {SITE.name}. Bảo lưu mọi quyền.
           </p>
