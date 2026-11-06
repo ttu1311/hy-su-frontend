@@ -10,7 +10,7 @@ function getInitials(name: string): string {
     .join('')
 }
 
-/** Ô tròn chứa chữ cái đầu – dùng khi NCC chưa có logo hoặc cho tên khách hàng */
+/** Ô tròn chứa chữ cái đầu tên – dùng cho tên khách hàng ở mục cảm nhận */
 export function Monogram({ name, className }: { name: string; className?: string }) {
   return (
     <span

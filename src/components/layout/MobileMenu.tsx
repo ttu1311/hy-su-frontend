@@ -2,8 +2,10 @@ import clsx from 'clsx'
 import { Phone, X } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { Link, NavLink } from 'react-router'
-import { MAIN_NAV, SITE } from '../../constants/site'
+import { BUSINESS } from '../../constants/business'
+import { CONSULT_LINK, MAIN_NAV } from '../../constants/navigation'
 import { Logo } from '../ui/Logo'
+import { ZaloIcon } from '../ui/SocialIcons'
 
 interface MobileMenuProps {
   open: boolean
@@ -75,26 +77,31 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
 
         <div className="border-line space-y-3 border-t p-4">
           <Link
-            to="/kenh-ncc/dich-vu/moi"
+            to={CONSULT_LINK.to}
             onClick={onClose}
             className="bg-primary hover:bg-primary-dark flex min-h-12 items-center justify-center rounded-full px-5 font-semibold text-white"
           >
-            Đăng dịch vụ
+            {CONSULT_LINK.label}
           </Link>
-          <Link
-            to="/dang-nhap"
-            onClick={onClose}
-            className="border-primary text-primary hover:bg-blush flex min-h-12 items-center justify-center rounded-full border px-5 font-semibold"
-          >
-            Đăng nhập
-          </Link>
-          <a
-            href={SITE.hotlineHref}
-            className="text-muted flex min-h-12 items-center justify-center gap-2 text-sm font-medium"
-          >
-            <Phone className="size-4" aria-hidden="true" />
-            Hotline: {SITE.hotline}
-          </a>
+          <div className="grid grid-cols-2 gap-3">
+            <a
+              href={BUSINESS.hotlineHref}
+              className="border-primary text-primary hover:bg-blush flex min-h-12 items-center justify-center gap-2 rounded-full border px-4 font-semibold"
+            >
+              <Phone className="size-4" aria-hidden="true" />
+              Gọi ngay
+            </a>
+            <a
+              href={BUSINESS.zaloUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="border-primary text-primary hover:bg-blush flex min-h-12 items-center justify-center gap-2 rounded-full border px-4 font-semibold"
+            >
+              <ZaloIcon className="size-5" />
+              Chat Zalo
+            </a>
+          </div>
+          <p className="text-muted text-center text-sm">Hotline: {BUSINESS.hotline}</p>
         </div>
       </div>
     </dialog>

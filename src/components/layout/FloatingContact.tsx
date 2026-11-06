@@ -1,11 +1,11 @@
 import clsx from 'clsx'
 import { MessageCircle, Phone } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { SITE } from '../../constants/site'
+import { BUSINESS } from '../../constants/business'
 import { ZaloIcon } from '../ui/SocialIcons'
 
 /**
- * Nút liên hệ nổi góc phải dưới: Gọi hotline / Zalo / Messenger của sàn.
+ * Nút liên hệ nổi góc phải dưới: Gọi hotline / Zalo / Messenger của doanh nghiệp.
  * Trang chi tiết dịch vụ (Phase 3) sẽ dùng thanh liên hệ dưới đáy thay cho nút này.
  */
 export function FloatingContact() {
@@ -13,19 +13,21 @@ export function FloatingContact() {
     <nav aria-label="Liên hệ nhanh" className="fixed right-3 bottom-4 z-30 md:right-6 md:bottom-6">
       <ul className="flex flex-col gap-3">
         {/* Điện thoại chỉ hiện Zalo + Gọi để đỡ che nội dung; Messenger hiện từ tablet trở lên */}
-        <li className="hidden md:block">
-          <ContactButton
-            href={SITE.messengerUrl}
-            label="Nhắn tin Messenger"
-            className="bg-white text-[#0866ff]"
-            external
-          >
-            <MessageCircle className="size-6" aria-hidden="true" />
-          </ContactButton>
-        </li>
+        {BUSINESS.messengerUrl && (
+          <li className="hidden md:block">
+            <ContactButton
+              href={BUSINESS.messengerUrl}
+              label="Nhắn tin Messenger"
+              className="bg-white text-[#0866ff]"
+              external
+            >
+              <MessageCircle className="size-6" aria-hidden="true" />
+            </ContactButton>
+          </li>
+        )}
         <li>
           <ContactButton
-            href={SITE.zaloUrl}
+            href={BUSINESS.zaloUrl}
             label="Chat Zalo"
             className="bg-[#0068ff] text-white"
             external
@@ -35,8 +37,8 @@ export function FloatingContact() {
         </li>
         <li>
           <ContactButton
-            href={SITE.hotlineHref}
-            label={`Gọi hotline ${SITE.hotline}`}
+            href={BUSINESS.hotlineHref}
+            label={`Gọi hotline ${BUSINESS.hotline}`}
             className="bg-primary text-white"
           >
             {/* Vòng sóng lan ra để thu hút sự chú ý; tắt nếu người dùng chọn giảm chuyển động */}

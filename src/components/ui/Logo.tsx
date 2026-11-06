@@ -1,6 +1,6 @@
 import clsx from 'clsx'
 import { Link } from 'react-router'
-import { SITE } from '../../constants/site'
+import { BUSINESS } from '../../constants/business'
 
 interface LogoProps {
   /** 'dark' cho nền sáng (header), 'light' cho nền tối (footer) */
@@ -14,9 +14,14 @@ export function Logo({ tone = 'dark', onClick }: LogoProps) {
       to="/"
       onClick={onClick}
       className="inline-flex items-center gap-2.5 rounded-md"
-      aria-label={`${SITE.name} – về trang chủ`}
+      aria-label={`${BUSINESS.name} – về trang chủ`}
     >
-      <RingsMark className="size-9 shrink-0 md:size-10" />
+      {/* Có ảnh logo trong BUSINESS.logo thì dùng ảnh, không thì dùng biểu tượng vẽ sẵn */}
+      {BUSINESS.logo ? (
+        <img src={BUSINESS.logo} alt="" className="size-9 shrink-0 object-contain md:size-10" />
+      ) : (
+        <RingsMark className="size-9 shrink-0 md:size-10" />
+      )}
       <span className="flex flex-col leading-none">
         <span
           className={clsx(
@@ -24,7 +29,7 @@ export function Logo({ tone = 'dark', onClick }: LogoProps) {
             tone === 'dark' ? 'text-primary' : 'text-cream',
           )}
         >
-          {SITE.name}
+          {BUSINESS.name}
         </span>
         <span
           className={clsx(
@@ -32,7 +37,7 @@ export function Logo({ tone = 'dark', onClick }: LogoProps) {
             tone === 'dark' ? 'text-muted' : 'text-cream/70',
           )}
         >
-          {SITE.tagline}
+          {BUSINESS.tagline}
         </span>
       </span>
     </Link>

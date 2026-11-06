@@ -6,7 +6,8 @@ import { SectionHeading } from '../ui/SectionHeading'
 import { LoadingRegion, Skeleton } from '../ui/Skeleton'
 import { EmptyState, ErrorState } from '../ui/StateMessages'
 
-const GRID = 'grid grid-cols-2 gap-3 sm:grid-cols-4 md:gap-5'
+// 10 danh mục: 2 cột (điện thoại) → 5 cột (máy tính), không bị lẻ ô
+const GRID = 'grid grid-cols-2 gap-3 md:grid-cols-5 md:gap-4'
 
 export function CategoryGrid() {
   const categories = useAsync(() => api.getCategories(), [])
@@ -16,13 +17,13 @@ export function CategoryGrid() {
       <SectionHeading
         id="categories-title"
         eyebrow="Danh mục"
-        title="Bạn đang tìm dịch vụ gì?"
+        title="Dịch vụ của chúng tôi"
         link={{ to: '/dich-vu', label: 'Xem tất cả dịch vụ' }}
       />
 
       {categories.status === 'loading' && (
         <LoadingRegion label="Đang tải danh mục…" className={GRID}>
-          {Array.from({ length: 8 }, (_, i) => (
+          {Array.from({ length: 10 }, (_, i) => (
             <Skeleton key={i} className="h-36 rounded-2xl md:h-44" />
           ))}
         </LoadingRegion>
@@ -47,9 +48,7 @@ export function CategoryGrid() {
                     <CategoryIcon name={category.icon} className="size-7 md:size-8" />
                   </span>
                   <span className="font-semibold">{category.name}</span>
-                  <span className="text-muted line-clamp-2 hidden text-sm md:block">
-                    {category.description}
-                  </span>
+                  <span className="text-muted text-sm">{category.serviceCount} dịch vụ</span>
                 </Link>
               </li>
             ))}

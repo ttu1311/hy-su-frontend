@@ -1,12 +1,12 @@
+import { AboutPreview } from '../components/home/AboutPreview'
 import { AlbumGrid } from '../components/home/AlbumGrid'
 import { CallToAction } from '../components/home/CallToAction'
 import { CategoryGrid } from '../components/home/CategoryGrid'
-import { FeaturedProviders } from '../components/home/FeaturedProviders'
 import { HeroSearch } from '../components/home/HeroSearch'
 import { ServiceCarousel } from '../components/home/ServiceCarousel'
 import { TestimonialSlider } from '../components/home/TestimonialSlider'
 import { WhyChooseUs } from '../components/home/WhyChooseUs'
-import { SITE } from '../constants/site'
+import { BUSINESS } from '../constants/business'
 
 /**
  * Trang chủ – 8 section. Mỗi section tự tải dữ liệu của mình,
@@ -16,12 +16,12 @@ export function HomePage() {
   return (
     <>
       {/* React 19 tự đưa thẻ <title> này lên <head> */}
-      <title>{`${SITE.name} – ${SITE.tagline}`}</title>
+      <title>{`${BUSINESS.name} – ${BUSINESS.tagline}`}</title>
 
       <HeroSearch />
       <CategoryGrid />
       <ServiceCarousel />
-      <FeaturedProviders />
+      <AboutPreview />
       <AlbumGrid />
       <WhyChooseUs />
       <TestimonialSlider />

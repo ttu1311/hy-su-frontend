@@ -49,14 +49,14 @@ export function TestimonialSlider() {
                 className="border-line flex h-full flex-col rounded-2xl border bg-white p-6 shadow-sm"
               >
                 <Quote className="text-gold size-8" aria-hidden="true" />
-                <RatingStars average={item.rating} variant="full" className="mt-3" />
+                <RatingStars rating={item.rating} className="mt-3" />
                 <blockquote className="mt-3 flex-1 leading-relaxed">“{item.content}”</blockquote>
                 <figcaption className="border-line mt-5 flex items-center gap-3 border-t pt-4">
                   <Monogram name={item.coupleName} className="size-11 text-sm" />
                   <span>
                     <span className="block font-semibold">{item.coupleName}</span>
                     <span className="text-muted block text-sm">
-                      {item.regionName} · Cưới {formatDate(item.weddingDate)}
+                      {item.location} · Cưới {formatDate(item.weddingDate)}
                     </span>
                   </span>
                 </figcaption>

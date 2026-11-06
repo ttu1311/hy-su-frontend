@@ -1,8 +1,6 @@
-import { BadgeCheck, MapPin } from 'lucide-react'
 import { Link } from 'react-router'
 import type { ServiceSummary } from '../../types'
 import { ImageWithFallback } from '../ui/ImageWithFallback'
-import { RatingStars } from '../ui/RatingStars'
 import { Skeleton } from '../ui/Skeleton'
 import { PriceDisplay } from './PriceDisplay'
 
@@ -13,7 +11,6 @@ import { PriceDisplay } from './PriceDisplay'
  */
 export function ServiceCard({ service }: { service: ServiceSummary }) {
   const [cover] = service.images
-  const [firstRegion, ...otherRegions] = service.regions
 
   return (
     <article className="group border-line relative flex h-full flex-col overflow-hidden rounded-2xl border bg-white shadow-sm transition-shadow focus-within:shadow-md hover:shadow-md">
@@ -47,30 +44,9 @@ export function ServiceCard({ service }: { service: ServiceSummary }) {
           </Link>
         </h3>
 
-        <p className="text-muted flex items-center gap-1 text-sm">
-          <span className="truncate">{service.provider.name}</span>
-          {service.provider.verified && (
-            <>
-              <BadgeCheck className="text-success size-4 shrink-0" aria-hidden="true" />
-              <span className="sr-only">Đã xác minh</span>
-            </>
-          )}
+        <p className="text-muted line-clamp-2 text-sm leading-relaxed">
+          {service.shortDescription}
         </p>
-
-        <div className="text-muted flex items-center justify-between gap-2 text-sm">
-          {firstRegion && (
-            <span className="flex min-w-0 items-center gap-1">
-              <MapPin className="size-4 shrink-0" aria-hidden="true" />
-              <span className="truncate">
-                {firstRegion.name}
-                {otherRegions.length > 0 && ` +${otherRegions.length}`}
-              </span>
-            </span>
-          )}
-          {service.rating.count > 0 && (
-            <RatingStars average={service.rating.average} count={service.rating.count} />
-          )}
-        </div>
 
         <div className="border-line mt-auto border-t pt-3">
           <PriceDisplay price={service.price} />
@@ -86,8 +62,8 @@ export function ServiceCardSkeleton() {
       <Skeleton className="aspect-[4/3] rounded-none" />
       <div className="space-y-3 p-4">
         <Skeleton className="h-5 w-11/12" />
+        <Skeleton className="h-4 w-full" />
         <Skeleton className="h-4 w-2/3" />
-        <Skeleton className="h-4 w-1/2" />
         <Skeleton className="mt-4 h-6 w-3/4" />
       </div>
     </div>

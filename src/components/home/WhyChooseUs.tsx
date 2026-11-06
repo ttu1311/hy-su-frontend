@@ -1,4 +1,4 @@
-import { SITE } from '../../constants/site'
+import { BUSINESS } from '../../constants/business'
 import { WHY_US } from '../../constants/whyUs'
 import { SectionHeading } from '../ui/SectionHeading'
 
@@ -7,7 +7,7 @@ export function WhyChooseUs() {
     <section aria-labelledby="why-us-title" className="container-page py-14 md:py-20">
       <SectionHeading
         id="why-us-title"
-        eyebrow={`Vì sao chọn ${SITE.name}`}
+        eyebrow={`Vì sao chọn ${BUSINESS.name}`}
         title="Chuẩn bị đám cưới nhẹ nhàng hơn"
         align="center"
       />

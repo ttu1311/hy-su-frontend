@@ -1,4 +1,4 @@
-import { HandCoins, Headset, Images, ShieldCheck, type LucideIcon } from 'lucide-react'
+import { CalendarCheck, HandCoins, HeartHandshake, Headset, type LucideIcon } from 'lucide-react'
 
 export interface WhyUsItem {
   icon: LucideIcon
@@ -8,23 +8,26 @@ export interface WhyUsItem {
 
 export const WHY_US: WhyUsItem[] = [
   {
+    icon: HeartHandshake,
+    title: 'Trọn gói một đầu mối',
+    description:
+      'Từ cổng hoa, gia tiên, tráp lễ đến rạp, xe và ê-kíp chụp ảnh – chỉ cần làm việc với một người.',
+  },
+  {
     icon: HandCoins,
     title: 'Giá minh bạch',
-    description: 'Giá ghi rõ theo gói và đơn vị tính, dễ so sánh giữa nhiều nhà cung cấp.',
+    description:
+      'Mọi dịch vụ đều ghi rõ giá theo gói và đơn vị tính, báo giá chi tiết trước khi ký.',
   },
   {
-    icon: ShieldCheck,
-    title: 'Nhà cung cấp xác minh',
-    description: 'Hồ sơ được kiểm tra thông tin liên hệ và địa chỉ trước khi gắn huy hiệu.',
-  },
-  {
-    icon: Images,
-    title: 'Ảnh thật, đánh giá thật',
-    description: 'Xem album thực tế và nhận xét từ các cặp đôi đã dùng dịch vụ.',
+    icon: CalendarCheck,
+    title: 'Đúng giờ, đúng phong tục',
+    description:
+      'Đội ngũ làm việc cùng nhau nhiều năm, thi công sớm và am hiểu nghi lễ từng vùng miền.',
   },
   {
     icon: Headset,
-    title: 'Tư vấn miễn phí',
-    description: 'Gửi yêu cầu một lần, nhà cung cấp phù hợp sẽ liên hệ lại với bạn.',
+    title: 'Tư vấn, khảo sát miễn phí',
+    description: 'Đến tận nơi khảo sát không gian và lên phương án phù hợp ngân sách của bạn.',
   },
 ]

@@ -24,7 +24,8 @@ export function AlbumGrid() {
           tone="light"
           eyebrow="Cảm hứng"
           title="Album cưới thực tế"
-          description="Khoảnh khắc thật từ các lễ cưới mà nhà cung cấp trên sàn đã thực hiện."
+          description="Khoảnh khắc thật từ những lễ cưới chúng tôi đã thực hiện."
+          link={{ to: '/album', label: 'Xem tất cả album' }}
         />
 
         {albums.status === 'loading' && (
@@ -51,7 +52,7 @@ export function AlbumGrid() {
               {albums.data.map((album, index) => (
                 <li key={album.id} className={clsx('relative', TILE_SIZE(index))}>
                   <Link
-                    to={`/nha-cung-cap/${album.provider.slug}`}
+                    to={`/album/${album.slug}`}
                     className="group relative block size-full overflow-hidden rounded-2xl"
                   >
                     <ImageWithFallback
@@ -73,17 +74,16 @@ export function AlbumGrid() {
                         {album.title}
                       </p>
                       <p className="text-cream/80 mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs">
-                        <span className="inline-flex items-center gap-1">
-                          <MapPin className="size-3.5" aria-hidden="true" />
-                          {album.location}
-                        </span>
+                        {album.location && (
+                          <span className="inline-flex items-center gap-1">
+                            <MapPin className="size-3.5" aria-hidden="true" />
+                            {album.location}
+                          </span>
+                        )}
                         <span className="inline-flex items-center gap-1">
                           <Images className="size-3.5" aria-hidden="true" />
-                          {album.imageCount} ảnh
+                          {album.images.length} ảnh
                         </span>
-                      </p>
-                      <p className="text-gold-light mt-1 hidden text-xs md:block">
-                        {album.provider.name}
                       </p>
                     </div>
                   </Link>

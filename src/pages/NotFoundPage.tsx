@@ -1,10 +1,10 @@
 import { Link } from 'react-router'
-import { SITE } from '../constants/site'
+import { BUSINESS } from '../constants/business'
 
 export function NotFoundPage() {
   return (
     <>
-      <title>{`Không tìm thấy trang – ${SITE.name}`}</title>
+      <title>{`Không tìm thấy trang – ${BUSINESS.name}`}</title>
       <div className="container-page py-20 text-center">
         <p className="font-heading text-primary text-7xl font-bold">404</p>
         <h1 className="mt-4 text-2xl font-bold md:text-3xl">Không tìm thấy trang</h1>

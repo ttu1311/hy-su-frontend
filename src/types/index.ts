@@ -5,7 +5,18 @@
 
 /** Đơn vị tính giá. Nhãn tiếng Việt nằm ở constants/priceUnits.ts */
 export type PriceUnit =
-  'event' | 'gate' | 'hour' | 'session' | 'table' | 'set' | 'tray_set' | 'day' | 'trip' | 'person'
+  | 'event'
+  | 'ceremony'
+  | 'gate'
+  | 'hour'
+  | 'session'
+  | 'table'
+  | 'set'
+  | 'tray_set'
+  | 'day'
+  | 'trip'
+  | 'person'
+  | 'sqm'
 
 export interface PricePackage {
   id: string
@@ -28,7 +39,7 @@ export type PriceOption =
   | { type: 'packages'; packages: PricePackage[] }
   | { type: 'contact'; note?: string }
 
-// ---------- Danh mục, khu vực ----------
+// ---------- Danh mục, dịch vụ ----------
 
 export interface ImageAsset {
   url: string
@@ -37,7 +48,7 @@ export interface ImageAsset {
 
 /** Tên icon cho danh mục – component CategoryIcon đổi tên này thành icon thật */
 export type CategoryIconName =
-  'flower' | 'sparkles' | 'gift' | 'car' | 'camera' | 'mic' | 'dress' | 'palette'
+  'flower' | 'altar' | 'sparkles' | 'gift' | 'tent' | 'car' | 'camera' | 'palette' | 'mic' | 'music'
 
 export interface Category {
   id: string
@@ -47,142 +58,108 @@ export interface Category {
   icon: CategoryIconName
   image: string
   order: number
-  featured: boolean
 }
-
-/** Tỉnh/thành (34 tỉnh/thành sau sáp nhập 2025; mock chỉ có một phần) */
-export interface Region {
-  code: string
-  name: string
-}
-
-// ---------- Nhà cung cấp, dịch vụ ----------
-
-export interface Provider {
-  id: string
-  slug: string
-  name: string
-  /** Không có logo thì hiện chữ cái đầu tên */
-  logo?: string
-  coverImage: string
-  description: string
-  phone: string
-  zalo: string
-  messenger?: string
-  address: string
-  regionCodes: string[]
-  categoryIds: string[]
-  yearsOfExperience: number
-  verified: boolean
-  joinedAt: string
-  ownerUserId: string
-}
-
-export type ServiceStatus = 'draft' | 'pending' | 'approved' | 'rejected'
 
 export interface Service {
   id: string
   slug: string
   title: string
   categoryId: string
-  providerId: string
   shortDescription: string
   description: string
+  /** Ảnh đầu tiên là ảnh bìa */
   images: ImageAsset[]
   price: PriceOption
-  regionCodes: string[]
   tags: string[]
+  /** Hiện ở mục "Dịch vụ được yêu thích" trên trang chủ */
   featured: boolean
-  status: ServiceStatus
-  rejectReason?: string
+  /** false = ẩn khỏi trang công khai (chỉ quản trị thấy) */
+  visible: boolean
   createdAt: string
   updatedAt: string
 }
 
-export interface Review {
-  id: string
-  serviceId: string
-  providerId: string
-  authorName: string
-  rating: 1 | 2 | 3 | 4 | 5
-  comment: string
-  eventDate?: string
-  createdAt: string
-}
-
-// ---------- Nội dung trang chủ ----------
+// ---------- Album, cảm nhận ----------
 
 export interface Album {
   id: string
+  slug: string
   title: string
-  providerId: string
+  categoryId?: string
   coverImage: string
-  imageCount: number
-  location: string
+  images: ImageAsset[]
+  /** "Cầu Giấy, Hà Nội" */
+  location?: string
+  eventDate?: string
+  visible: boolean
+  createdAt: string
 }
 
+/** Cảm nhận của khách – do chủ doanh nghiệp chọn lọc; có thể gắn với một dịch vụ */
 export interface Testimonial {
   id: string
   coupleName: string
-  regionCode: string
+  location: string
   weddingDate: string
   content: string
   rating: 1 | 2 | 3 | 4 | 5
+  serviceId?: string
 }
 
-// ---------- Tư vấn, tài khoản (dùng từ Phase 4–5) ----------
+// ---------- Tư vấn (dùng từ Phase 6) ----------
 
 export interface Inquiry {
   id: string
-  providerId?: string
   serviceId?: string
   customerName: string
   phone: string
+  email?: string
   weddingDate: string
-  regionCode?: string
+  /** Nơi tổ chức – khách tự nhập */
+  location?: string
   note: string
   status: 'new' | 'contacted' | 'closed'
   createdAt: string
 }
 
-export interface User {
-  id: string
-  email: string
+// ---------- Thông tin doanh nghiệp ----------
+
+export interface WorkingHours {
+  days: string
+  hours: string
+}
+
+export interface Business {
   name: string
-  phone: string
-  role: 'customer' | 'provider' | 'admin'
-  providerId?: string
+  tagline: string
+  description: string
+  /** Đường dẫn ảnh logo; để trống thì dùng biểu tượng vẽ sẵn */
+  logo?: string
+  hotline: string
+  hotlineHref: string
+  zaloUrl: string
+  messengerUrl?: string
+  email: string
+  address: string
+  mapUrl: string
+  workingHours: WorkingHours[]
+  foundedYear: number
+  /** Các đoạn giới thiệu – đoạn đầu hiện ở trang chủ */
+  intro: string[]
+  stats: { value: string; label: string }[]
+  /** Khu vực phục vụ chung cho cả doanh nghiệp */
+  serviceAreas: string[]
+  social: { facebook?: string; tiktok?: string; youtube?: string }
 }
 
 // ---------- Dữ liệu đã "ghép" mà lớp api trả về ----------
 
-/** Điểm đánh giá được TÍNH từ danh sách Review, không lưu cứng */
-export interface RatingSummary {
-  average: number
-  count: number
+export interface CategorySummary extends Category {
+  /** Số dịch vụ đang hiển thị trong danh mục */
+  serviceCount: number
 }
 
 /** Một dịch vụ kèm sẵn thông tin để hiện lên thẻ (ServiceCard) */
 export interface ServiceSummary extends Service {
-  provider: Pick<Provider, 'id' | 'slug' | 'name' | 'verified'>
   category: Pick<Category, 'id' | 'slug' | 'name'>
-  regions: Region[]
-  rating: RatingSummary
-}
-
-/** Một nhà cung cấp kèm số liệu tổng hợp (ProviderCard) */
-export interface ProviderSummary extends Provider {
-  categories: Pick<Category, 'id' | 'slug' | 'name'>[]
-  regions: Region[]
-  serviceCount: number
-  rating: RatingSummary
-}
-
-/** Album kèm tên nhà cung cấp */
-export interface AlbumSummary extends Album {
-  provider: Pick<Provider, 'slug' | 'name'>
-}
-
-export interface TestimonialWithRegion extends Testimonial {
-  regionName: string
 }

@@ -7,6 +7,7 @@ import { PlaceholderPage } from './pages/PlaceholderPage'
 /**
  * Khai báo route theo kiểu "declarative" của React Router:
  * <Route> lồng nhau → các trang con hiển thị trong <Outlet /> của MainLayout.
+ * PlaceholderPage là trang tạm – được thay dần qua từng phase.
  */
 export default function App() {
   return (
@@ -19,16 +20,12 @@ export default function App() {
           path="danh-muc/:categorySlug"
           element={<PlaceholderPage title="Danh mục dịch vụ" />}
         />
-        <Route path="nha-cung-cap" element={<PlaceholderPage title="Nhà cung cấp" />} />
-        <Route
-          path="nha-cung-cap/:providerSlug"
-          element={<PlaceholderPage title="Hồ sơ nhà cung cấp" />}
-        />
         <Route path="bang-gia" element={<PlaceholderPage title="Bảng giá" />} />
-        <Route path="tu-van" element={<PlaceholderPage title="Tư vấn" />} />
-        <Route path="dang-nhap" element={<PlaceholderPage title="Đăng nhập" />} />
-        <Route path="dang-ky" element={<PlaceholderPage title="Đăng ký" />} />
-        <Route path="kenh-ncc/*" element={<PlaceholderPage title="Kênh nhà cung cấp" />} />
+        <Route path="album" element={<PlaceholderPage title="Album" />} />
+        <Route path="album/:albumSlug" element={<PlaceholderPage title="Chi tiết album" />} />
+        <Route path="gioi-thieu" element={<PlaceholderPage title="Giới thiệu" />} />
+        <Route path="tu-van" element={<PlaceholderPage title="Tư vấn & liên hệ" />} />
+        <Route path="quan-tri/*" element={<PlaceholderPage title="Quản trị" />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

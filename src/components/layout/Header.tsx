@@ -1,8 +1,9 @@
 import clsx from 'clsx'
-import { Menu, Phone } from 'lucide-react'
+import { Clock, Menu, Phone } from 'lucide-react'
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router'
-import { MAIN_NAV, SITE } from '../../constants/site'
+import { BUSINESS } from '../../constants/business'
+import { CONSULT_LINK, MAIN_NAV } from '../../constants/navigation'
 import { Logo } from '../ui/Logo'
 import { MobileMenu } from './MobileMenu'
 
@@ -14,15 +15,20 @@ export function Header() {
       {/* Thanh thông tin trên cùng – chỉ hiện từ tablet trở lên, cuộn đi theo trang */}
       <div className="bg-primary hidden text-sm text-white md:block">
         <div className="container-page flex h-9 items-center justify-between">
-          <p>Kết nối bạn với nhà cung cấp dịch vụ cưới uy tín</p>
+          <p>
+            {BUSINESS.tagline} tại {BUSINESS.serviceAreas.slice(0, 3).join(', ')} và lân cận
+          </p>
           <div className="flex items-center gap-6">
-            <a href={SITE.hotlineHref} className="flex items-center gap-1.5 hover:underline">
+            {BUSINESS.workingHours.map((wh) => (
+              <p key={wh.days} className="hidden items-center gap-1.5 lg:flex">
+                <Clock className="size-3.5" aria-hidden="true" />
+                {wh.days}: {wh.hours}
+              </p>
+            ))}
+            <a href={BUSINESS.hotlineHref} className="flex items-center gap-1.5 hover:underline">
               <Phone className="size-3.5" aria-hidden="true" />
-              Hotline: {SITE.hotline}
+              Hotline: {BUSINESS.hotline}
             </a>
-            <Link to="/kenh-ncc" className="hover:underline">
-              Dành cho nhà cung cấp
-            </Link>
           </div>
         </div>
       </div>
@@ -55,17 +61,18 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <Link
-              to="/dang-nhap"
-              className="hover:text-primary hidden min-h-11 items-center rounded-full px-3 font-medium whitespace-nowrap md:inline-flex xl:px-4"
+            <a
+              href={BUSINESS.hotlineHref}
+              className="text-primary hover:bg-blush inline-flex size-11 items-center justify-center rounded-full md:hidden"
+              aria-label={`Gọi hotline ${BUSINESS.hotline}`}
             >
-              Đăng nhập
-            </Link>
+              <Phone className="size-5" aria-hidden="true" />
+            </a>
             <Link
-              to="/kenh-ncc/dich-vu/moi"
+              to={CONSULT_LINK.to}
               className="bg-primary hover:bg-primary-dark hidden min-h-11 items-center rounded-full px-5 font-semibold whitespace-nowrap text-white shadow-sm transition-colors md:inline-flex"
             >
-              Đăng dịch vụ
+              {CONSULT_LINK.label}
             </Link>
             <button
               type="button"

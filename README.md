@@ -1,8 +1,22 @@
-# Hỷ Sự – Sàn dịch vụ cưới hỏi (Frontend)
+# Hỷ Sự – Dịch vụ cưới hỏi trọn gói (Frontend)
 
-Website cho nhiều nhà cung cấp đăng dịch vụ cưới (cổng hoa, trang trí tiệc, tráp lễ, xe cưới, chụp ảnh, MC...). Khách xem, so sánh giá và liên hệ.
+Website giới thiệu dịch vụ của **một** đơn vị cưới hỏi trọn gói: cổng hoa, bàn thờ gia tiên, trang trí tiệc, tráp lễ, rạp – bàn ghế – âm thanh, xe cưới, chụp ảnh, trang điểm, MC, ban nhạc. Khách xem dịch vụ, bảng giá, album và gửi yêu cầu tư vấn; chủ doanh nghiệp quản lý nội dung trong khu quản trị.
 
-> **Giai đoạn hiện tại: chỉ có frontend.** Chưa có backend, mọi dữ liệu là dữ liệu mẫu (mock).
+> **Giai đoạn hiện tại: chỉ có frontend.** Chưa có backend, mọi dữ liệu là dữ liệu demo (mock).
+
+## Thay bằng thông tin thật
+
+| Muốn sửa                                                               | Sửa file                      |
+| ---------------------------------------------------------------------- | ----------------------------- |
+| Tên, hotline, Zalo, địa chỉ, giờ làm việc, giới thiệu, khu vực phục vụ | `src/constants/business.ts`   |
+| Menu                                                                   | `src/constants/navigation.ts` |
+| Danh mục                                                               | `src/data/categories.ts`      |
+| Dịch vụ và giá                                                         | `src/data/services.ts`        |
+| Album                                                                  | `src/data/albums.ts`          |
+| Cảm nhận khách hàng                                                    | `src/data/testimonials.ts`    |
+| Lý do chọn chúng tôi                                                   | `src/constants/whyUs.ts`      |
+
+Ảnh hiện lấy từ picsum.photos (ảnh ngẫu nhiên, không phải ảnh cưới). Ảnh thật đặt trong `public/images/` rồi thay đường dẫn trong các file trên.
 
 ## Công nghệ
 
@@ -89,12 +103,11 @@ src/
 │  └─ mockUtils.ts       # Giả độ trễ 300–700ms, giả lỗi bằng ?mockError=1
 ├─ hooks/useAsync.ts     # Trạng thái loading / success / error khi tải dữ liệu
 ├─ utils/                # formatPrice, formatRating, formatDate
-├─ constants/            # Tên sàn, hotline, menu, đơn vị giá (số liệu GIẢ)
+├─ constants/            # Thông tin doanh nghiệp, menu, đơn vị giá (số liệu GIẢ)
 ├─ components/
 │  ├─ layout/            # MainLayout, Header, MobileMenu, Footer, FloatingContact
 │  ├─ ui/                # Dùng chung: Skeleton, EmptyState, ErrorState, RatingStars...
 │  ├─ service/           # PriceDisplay, ServiceCard
-│  ├─ provider/          # ProviderCard
 │  └─ home/              # 8 section của trang chủ
 └─ pages/                # Mỗi file là một trang
 ```
@@ -116,12 +129,11 @@ Font: **Playfair Display** cho tiêu đề và **Be Vietnam Pro** cho nội dung
 
 ## Tiến độ
 
-- [x] **Phase 1a:** dựng dự án, Tailwind, màu/font, Header + menu mobile, Footer, trang chủ tạm
-- [x] **Phase 1b:** types, dữ liệu mock, lớp api, trang chủ đủ 8 section, nút liên hệ nổi
-- [ ] **Phase 2:** danh sách dịch vụ + lọc/sắp xếp
-- [ ] **Phase 3:** chi tiết dịch vụ + hồ sơ nhà cung cấp
-- [ ] **Phase 4:** form tư vấn + nút liên hệ
-- [ ] **Phase 5:** đăng nhập/đăng ký giả lập
-- [ ] **Phase 6a/6b:** khu vực nhà cung cấp
-- [ ] **Phase 7:** quản trị, so sánh, bảng giá
-- [ ] **Phase 8:** hoàn thiện, deploy
+- [x] **Phase 1a–1b:** dựng dự án, layout, dữ liệu mẫu, lớp api, trang chủ
+- [x] **Phase 2 – Dọn dẹp:** chuyển từ "sàn nhiều nhà cung cấp" sang web của một doanh nghiệp; thông tin doanh nghiệp gom vào một file; dữ liệu demo 10 danh mục / 30 dịch vụ
+- [ ] **Phase 3:** danh sách dịch vụ + lọc, sắp xếp
+- [ ] **Phase 4:** chi tiết dịch vụ
+- [ ] **Phase 5:** bảng giá, giới thiệu, album
+- [ ] **Phase 6:** form tư vấn
+- [ ] **Phase 7–8:** khu quản trị (dịch vụ, ảnh, album, yêu cầu tư vấn)
+- [ ] **Phase 9:** hoàn thiện, deploy
