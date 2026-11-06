@@ -1,0 +1,82 @@
+import { describe, expect, it } from 'vitest'
+import type { Inquiry, InquiryStatus, Service } from '../types'
+import {
+  changeInquiryStatus,
+  countInquiriesByStatus,
+  removeService,
+  setServiceVisibility,
+} from './adminOps'
+
+function makeInquiry(id: string, status: InquiryStatus = 'new'): Inquiry {
+  return {
+    id,
+    customerName: `Khách ${id}`,
+    phone: '0912345678',
+    note: '',
+    consent: true,
+    status,
+    createdAt: '2026-11-01T00:00:00Z',
+  }
+}
+
+const now = new Date('2026-11-06T10:00:00Z')
+
+describe('changeInquiryStatus', () => {
+  const list = [makeInquiry('a'), makeInquiry('b')]
+
+  it('chỉ đổi đúng yêu cầu được chọn và ghi thời điểm cập nhật', () => {
+    const next = changeInquiryStatus(list, 'b', 'contacted', now)
+    expect(next.map((i) => i.status)).toEqual(['new', 'contacted'])
+    expect(next[1]?.updatedAt).toBe('2026-11-06T10:00:00.000Z')
+    expect(next[0]?.updatedAt).toBeUndefined()
+  })
+
+  it('không sửa danh sách gốc', () => {
+    changeInquiryStatus(list, 'a', 'closed', now)
+    expect(list.map((i) => i.status)).toEqual(['new', 'new'])
+  })
+
+  it('báo lỗi khi không tìm thấy hoặc trạng thái lạ', () => {
+    expect(() => changeInquiryStatus(list, 'zzz', 'closed', now)).toThrow('Không tìm thấy')
+    expect(() => changeInquiryStatus(list, 'a', 'deleted' as InquiryStatus, now)).toThrow(
+      'Trạng thái không hợp lệ',
+    )
+  })
+
+  it('đổi qua lại giữa các trạng thái được', () => {
+    const closed = changeInquiryStatus(list, 'a', 'closed', now)
+    expect(changeInquiryStatus(closed, 'a', 'new', now)[0]?.status).toBe('new')
+  })
+})
+
+describe('countInquiriesByStatus', () => {
+  it('đếm đủ 3 trạng thái, kể cả trạng thái không có yêu cầu nào', () => {
+    expect(countInquiriesByStatus([makeInquiry('a'), makeInquiry('b', 'closed')])).toEqual({
+      new: 1,
+      contacted: 0,
+      closed: 1,
+    })
+  })
+})
+
+describe('ẩn/hiện, xoá dịch vụ', () => {
+  const services = [
+    { id: 's1', visible: true, updatedAt: '2026-01-01T00:00:00Z' },
+    { id: 's2', visible: true, updatedAt: '2026-01-01T00:00:00Z' },
+  ] as Service[]
+
+  it('ẩn một dịch vụ', () => {
+    const next = setServiceVisibility(services, 's1', false, now)
+    expect(next.map((s) => s.visible)).toEqual([false, true])
+    expect(next[0]?.updatedAt).toBe(now.toISOString())
+  })
+
+  it('xoá một dịch vụ', () => {
+    expect(removeService(services, 's2').map((s) => s.id)).toEqual(['s1'])
+  })
+
+  it('báo lỗi khi id không tồn tại', () => {
+    expect(() => setServiceVisibility(services, 'x', false)).toThrow()
+    expect(() => removeService(services, 'x')).toThrow()
+  })
+})

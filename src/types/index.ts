@@ -129,9 +129,14 @@ export interface Inquiry extends InquiryInput {
   /** Lưu kèm tên dịch vụ/gói lúc gửi – dịch vụ có đổi tên sau này vẫn đọc được */
   serviceTitle?: string
   packageName?: string
-  status: 'new' | 'contacted' | 'closed'
+  status: InquiryStatus
   createdAt: string
+  /** Lần cuối quản trị đổi trạng thái */
+  updatedAt?: string
 }
+
+/** Trạng thái xử lý yêu cầu: mới → đã liên hệ → đã đóng */
+export type InquiryStatus = 'new' | 'contacted' | 'closed'
 
 // ---------- Thông tin doanh nghiệp ----------
 
@@ -221,4 +226,25 @@ export interface AlbumDetail {
   category?: Pick<Category, 'id' | 'slug' | 'name'>
   /** Vài album khác để xem tiếp */
   otherAlbums: Album[]
+}
+
+// ---------- Quản trị ----------
+
+/** Phiên đăng nhập quản trị (GIẢ LẬP – lưu ở localStorage, không an toàn) */
+export interface AdminSession {
+  email: string
+  name: string
+  loggedInAt: string
+  expiresAt: string
+}
+
+export interface DashboardStats {
+  visibleServices: number
+  hiddenServices: number
+  inquiriesByStatus: Record<InquiryStatus, number>
+  totalInquiries: number
+  /** Vài yêu cầu "mới" gần nhất */
+  latestNewInquiries: Inquiry[]
+  /** true = dữ liệu dịch vụ đã bị quản trị sửa (khác dữ liệu mẫu) */
+  servicesModified: boolean
 }

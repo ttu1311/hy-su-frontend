@@ -91,6 +91,20 @@ Rồi mở địa chỉ `Network: http://192.168.x.x:5173` hiện trong terminal
 
 **VS Code:** khi mở dự án, VS Code sẽ gợi ý cài các extension Tailwind CSS IntelliSense, Prettier, Oxc (khai báo trong `.vscode/extensions.json`).
 
+## Khu quản trị (GIẢ LẬP – đọc kỹ)
+
+Vào `/quan-tri`. Khi chạy `npm run dev`, trang đăng nhập hiện sẵn tài khoản demo (khai báo trong `src/data/adminAccount.ts`).
+
+> ⚠️ **Đăng nhập hiện tại chỉ là giả lập, KHÔNG an toàn. Không dùng cho dữ liệu thật.**
+>
+> - Email và mật khẩu nằm trong mã nguồn, nên bị đóng gói vào file JavaScript gửi cho mọi khách truy cập; ai mở DevTools cũng đọc được.
+> - "Phiên đăng nhập" chỉ là một đoạn JSON trong `localStorage`. Ai tự ghi một đoạn giống vậy là vào được khu quản trị.
+> - Dữ liệu (dịch vụ đã sửa, yêu cầu tư vấn) chỉ nằm trong **trình duyệt đang dùng**: máy khác, trình duyệt khác hoặc chế độ ẩn danh sẽ không thấy.
+>
+> Khi làm backend: server kiểm tra mật khẩu (đã băm), cấp cookie phiên `HttpOnly`, và **kiểm tra phiên ở mọi API quản trị** (từ chối bằng HTTP 401). Phía frontend chỉ dùng phiên để quyết định hiện trang nào.
+
+Muốn bỏ hết dữ liệu thử: DevTools → Application → Local Storage → xoá các khoá bắt đầu bằng `hysu.v1.`. Hoặc trong Tổng quan bấm **Khôi phục dịch vụ mẫu** (chỉ áp dụng cho dịch vụ).
+
 ## Cấu trúc thư mục
 
 ```
@@ -110,11 +124,13 @@ src/
 ├─ components/
 │  ├─ layout/            # MainLayout, Header, MobileMenu, Footer, FloatingContact
 │  ├─ ui/                # Dùng chung: Skeleton, EmptyState, ErrorState, RatingStars...
+│  ├─ admin/             # DashboardLayout và các mảnh giao diện quản trị
+│  ├─ auth/              # AuthProvider, RequireAuth (chặn route)
 │  ├─ album/             # AlbumCard, PhotoGrid
 │  ├─ business/          # ContactInfo, BusinessStats (lấy từ business.ts)
 │  ├─ service/           # PriceDisplay, ServiceCard, ImageGallery, PricePackages, bộ lọc…
 │  └─ home/              # 8 section của trang chủ
-└─ pages/                # Mỗi file là một trang
+└─ pages/                # Mỗi file là một trang; pages/admin/ cho khu quản trị
 ```
 
 ## Bảng màu & font
@@ -140,5 +156,6 @@ Font: **Playfair Display** cho tiêu đề và **Be Vietnam Pro** cho nội dung
 - [x] **Phase 4:** chi tiết dịch vụ: thư viện ảnh + lightbox (←/→/Esc, vuốt), bảng các gói, cảm nhận khách, dịch vụ liên quan, thanh liên hệ trên điện thoại, 404
 - [x] **Phase 5:** bảng giá (tính từ dữ liệu dịch vụ), album + chi tiết album (lightbox), trang giới thiệu
 - [x] **Phase 6:** form tư vấn (react-hook-form + zod), điền sẵn dịch vụ/gói từ URL, lưu yêu cầu vào localStorage, màn hình cảm ơn
-- [ ] **Phase 7–8:** khu quản trị (dịch vụ, ảnh, album, yêu cầu tư vấn)
+- [x] **Phase 7a:** khu quản trị phần 1 – đăng nhập demo, chặn route, tổng quan, ẩn/hiện/xoá dịch vụ, quản lý yêu cầu tư vấn
+- [ ] **Phase 7b–8:** thêm/sửa dịch vụ (giá 5 kiểu), upload ảnh, quản lý album
 - [ ] **Phase 9:** hoàn thiện, deploy

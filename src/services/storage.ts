@@ -1,5 +1,5 @@
 /**
- * Đọc/ghi localStorage an toàn – CHỈ lớp api được dùng file này.
+ * Đọc/ghi localStorage an toàn – CHỈ lớp services/ được dùng file này.
  * localStorage có thể ném lỗi (chế độ ẩn danh, bị chặn, đầy bộ nhớ ~5MB),
  * nên mọi thao tác đều bọc try/catch và báo lỗi tiếng Việt dễ hiểu.
  */
@@ -10,23 +10,24 @@ const PREFIX = 'hysu.v1.'
 
 export const STORAGE_KEYS = {
   inquiries: `${PREFIX}inquiries`,
+  /** Bảng dịch vụ sau khi quản trị sửa (chưa sửa lần nào thì không có khoá này) */
+  services: `${PREFIX}services`,
+  adminSession: `${PREFIX}adminSession`,
 } as const
 
-export function readList<T>(key: string): T[] {
+/** Đọc một giá trị JSON; không có hoặc hỏng → null */
+export function readJson<T>(key: string): T | null {
   try {
     const raw = window.localStorage.getItem(key)
-    if (!raw) return []
-    const parsed: unknown = JSON.parse(raw)
-    return Array.isArray(parsed) ? (parsed as T[]) : []
+    return raw ? (JSON.parse(raw) as T) : null
   } catch {
-    // Dữ liệu hỏng hoặc không đọc được → coi như chưa có gì
-    return []
+    return null
   }
 }
 
-export function writeList<T>(key: string, items: T[]): void {
+export function writeJson(key: string, value: unknown): void {
   try {
-    window.localStorage.setItem(key, JSON.stringify(items))
+    window.localStorage.setItem(key, JSON.stringify(value))
   } catch (error) {
     const isQuotaError = error instanceof DOMException && error.name === 'QuotaExceededError'
     throw new ApiError(
@@ -35,4 +36,21 @@ export function writeList<T>(key: string, items: T[]): void {
         : 'Trình duyệt đang chặn lưu dữ liệu (có thể do chế độ ẩn danh). Vui lòng gọi hotline.',
     )
   }
+}
+
+export function removeKey(key: string): void {
+  try {
+    window.localStorage.removeItem(key)
+  } catch {
+    // Không xoá được cũng không sao – lần đọc sau vẫn kiểm tra hạn/định dạng
+  }
+}
+
+export function readList<T>(key: string): T[] {
+  const value = readJson<unknown>(key)
+  return Array.isArray(value) ? (value as T[]) : []
+}
+
+export function writeList<T>(key: string, items: T[]): void {
+  writeJson(key, items)
 }

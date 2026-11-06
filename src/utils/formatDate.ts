@@ -23,3 +23,17 @@ export function formatFullDate(isoDate: string): string {
   const text = fullDateFormatter.format(new Date(`${isoDate}T12:00:00+07:00`))
   return text.charAt(0).toUpperCase() + text.slice(1)
 }
+
+const dateTimeFormatter = new Intl.DateTimeFormat('vi-VN', {
+  hour: '2-digit',
+  minute: '2-digit',
+  day: '2-digit',
+  month: '2-digit',
+  year: 'numeric',
+  timeZone: 'Asia/Ho_Chi_Minh',
+})
+
+/** '2026-11-06T10:24:30Z' → "17:24 06/11/2026" (giờ Việt Nam) */
+export function formatDateTime(isoDateTime: string): string {
+  return dateTimeFormatter.format(new Date(isoDateTime))
+}

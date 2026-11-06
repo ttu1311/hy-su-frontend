@@ -1,21 +1,25 @@
 /**
  * CỔNG DUY NHẤT để lấy dữ liệu. Component không bao giờ import thẳng từ src/data.
  *
- * Hiện tại: đọc dữ liệu demo trong src/data (Phase 7 sẽ chuyển sang localStorage
- * để khu quản trị thêm/sửa được).
+ * Hiện tại: dịch vụ đọc qua mockDb (dữ liệu mẫu, hoặc bản quản trị đã sửa trong localStorage);
+ * danh mục, album, cảm nhận đọc thẳng dữ liệu mẫu trong src/data.
+ * `api` dành cho trang công khai; `adminApi` (cuối file) dành cho khu quản trị.
  * Khi có backend: chỉ thay phần thân từng hàm bằng fetch('/api/...'),
  * giữ nguyên tên hàm và kiểu trả về → không phải sửa component nào.
  */
 import { albums } from '../data/albums'
 import { categories } from '../data/categories'
-import { services } from '../data/services'
+import { DEMO_ADMIN_ACCOUNT } from '../data/adminAccount'
 import { testimonials } from '../data/testimonials'
 import type {
+  AdminSession,
   Album,
   AlbumDetail,
+  CategorySummary,
+  DashboardStats,
   Inquiry,
   InquiryInput,
-  CategorySummary,
+  InquiryStatus,
   Paginated,
   PriceListSection,
   Service,
@@ -24,17 +28,25 @@ import type {
   ServiceSummary,
   Testimonial,
 } from '../types'
+import {
+  changeInquiryStatus,
+  countInquiriesByStatus,
+  removeService,
+  setServiceVisibility,
+} from './adminOps'
+import { clearSession, createSession, readSession, saveSession, verifyCredentials } from './auth'
+import { readServices, resetServices, writeServices } from './mockDb'
 import { ApiError, simulateRequest } from './mockUtils'
 import { filterAndSortServices, groupServicesByCategory, pickRelatedServices } from './serviceQuery'
-import { readList, STORAGE_KEYS, writeList } from './storage'
+import { readJson, readList, STORAGE_KEYS, writeList } from './storage'
 
 // ---------- Hàm trợ giúp nội bộ ----------
 
 const categoryById = new Map(categories.map((c) => [c.id, c]))
 
-/** Khách chỉ thấy dịch vụ đang bật "hiển thị" */
+/** Khách chỉ thấy dịch vụ đang bật "hiển thị". Đọc lại mỗi lần → thấy ngay thay đổi của quản trị */
 function visibleServices(): Service[] {
-  return services.filter((s) => s.visible)
+  return readServices().filter((s) => s.visible)
 }
 
 function visibleAlbums(): Album[] {
@@ -168,6 +180,126 @@ export const api = {
       // Yêu cầu mới nhất lên đầu danh sách
       writeList(STORAGE_KEYS.inquiries, [inquiry, ...readList<Inquiry>(STORAGE_KEYS.inquiries)])
       return inquiry
+    })
+  },
+}
+
+// ---------- API quản trị ----------
+
+/**
+ * Mô phỏng việc SERVER kiểm tra phiên ở mỗi API quản trị.
+ * Ở đây vẫn chạy trong trình duyệt nên chỉ mang tính minh hoạ (ai sửa localStorage là qua được);
+ * khi có backend, đây chính là chỗ server từ chối request không có phiên hợp lệ (HTTP 401).
+ */
+function requireAdmin(): AdminSession {
+  const session = readSession()
+  if (!session) throw new ApiError('Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.')
+  return session
+}
+
+function readInquiries(): Inquiry[] {
+  return readList<Inquiry>(STORAGE_KEYS.inquiries)
+}
+
+export const adminApi = {
+  /** Đăng nhập demo – xem cảnh báo trong src/services/auth.ts */
+  login(email: string, password: string): Promise<AdminSession> {
+    return simulateRequest(() => {
+      if (!verifyCredentials({ email, password }, DEMO_ADMIN_ACCOUNT)) {
+        throw new ApiError('Email hoặc mật khẩu không đúng.')
+      }
+      const session = createSession(DEMO_ADMIN_ACCOUNT)
+      saveSession(session)
+      return session
+    })
+  },
+
+  logout(): void {
+    clearSession()
+  },
+
+  /** Gợi ý tài khoản demo cho trang đăng nhập – chỉ trả về khi chạy `npm run dev` */
+  getDemoAccountHint(): { email: string; password: string } | null {
+    return import.meta.env.DEV
+      ? { email: DEMO_ADMIN_ACCOUNT.email, password: DEMO_ADMIN_ACCOUNT.password }
+      : null
+  },
+
+  getDashboardStats(): Promise<DashboardStats> {
+    return simulateRequest(() => {
+      requireAdmin()
+      const services = readServices()
+      const inquiries = readInquiries()
+      const visible = services.filter((s) => s.visible).length
+      return {
+        visibleServices: visible,
+        hiddenServices: services.length - visible,
+        inquiriesByStatus: countInquiriesByStatus(inquiries),
+        totalInquiries: inquiries.length,
+        latestNewInquiries: inquiries.filter((i) => i.status === 'new').slice(0, 5),
+        servicesModified: readJson(STORAGE_KEYS.services) !== null,
+      }
+    })
+  },
+
+  /** Tất cả dịch vụ, KỂ CẢ đang ẩn; xếp theo danh mục rồi tên */
+  listServices(): Promise<ServiceSummary[]> {
+    return simulateRequest(() => {
+      requireAdmin()
+      const order = (s: Service) => categoryById.get(s.categoryId)?.order ?? 999
+      return readServices()
+        .sort((a, b) => order(a) - order(b) || a.title.localeCompare(b.title, 'vi'))
+        .map(toServiceSummary)
+    })
+  },
+
+  setServiceVisibility(id: string, visible: boolean): Promise<void> {
+    return simulateRequest(() => {
+      requireAdmin()
+      writeServices(setServiceVisibility(readServices(), id, visible))
+    })
+  },
+
+  deleteService(id: string): Promise<void> {
+    return simulateRequest(() => {
+      requireAdmin()
+      writeServices(removeService(readServices(), id))
+    })
+  },
+
+  /** Xoá mọi thay đổi dịch vụ của quản trị, quay về dữ liệu mẫu trong src/data */
+  resetServices(): Promise<void> {
+    return simulateRequest(() => {
+      requireAdmin()
+      resetServices()
+    })
+  },
+
+  /** Yêu cầu tư vấn, mới gửi lên đầu; `status` để lọc */
+  listInquiries(status?: InquiryStatus): Promise<Inquiry[]> {
+    return simulateRequest(() => {
+      requireAdmin()
+      return readInquiries()
+        .filter((i) => !status || i.status === status)
+        .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+    })
+  },
+
+  getInquiry(id: string): Promise<Inquiry | null> {
+    return simulateRequest(() => {
+      requireAdmin()
+      return readInquiries().find((i) => i.id === id) ?? null
+    })
+  },
+
+  updateInquiryStatus(id: string, status: InquiryStatus): Promise<Inquiry> {
+    return simulateRequest(() => {
+      requireAdmin()
+      const next = changeInquiryStatus(readInquiries(), id, status)
+      writeList(STORAGE_KEYS.inquiries, next)
+      const updated = next.find((i) => i.id === id)
+      if (!updated) throw new ApiError('Không tìm thấy yêu cầu tư vấn.')
+      return updated
     })
   },
 }
