@@ -1,0 +1,82 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens – khai báo một lần, dùng ở mọi nơi bằng class Tailwind.
+ * Ví dụ: --color-primary  → bg-primary, text-primary, border-primary
+ *        --font-heading   → font-heading
+ */
+@theme {
+  --color-primary: #8c1c2b; /* đỏ rượu vang – màu chính */
+  --color-primary-dark: #6b1420; /* hover / active */
+  --color-gold: #b8913a; /* vàng ánh kim – CHỈ dùng trang trí, không dùng cho chữ trên nền sáng */
+  --color-gold-light: #e9c77b; /* vàng sáng – dùng trên nền tối */
+  --color-blush: #f3dcd4; /* hồng phấn – nền section, badge */
+  --color-cream: #fbf6ef; /* nền trang */
+  --color-ink: #3a2a25; /* chữ chính – nâu đậm */
+  --color-muted: #6f5f58; /* chữ phụ */
+  --color-line: #e8ddd3; /* viền */
+  --color-success: #2f7d4f;
+  --color-danger: #b42318;
+
+  --font-heading: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* Khung nội dung căn giữa, có lề hai bên – mobile 16px, tablet trở lên 24px */
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 80rem;
+  padding-inline: 1rem;
+  @media (width >= 48rem) {
+    padding-inline: 1.5rem;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-heading text-balance;
+  }
+
+  /* Viền focus rõ ràng khi dùng bàn phím (không hiện khi bấm chuột) */
+  :focus-visible {
+    @apply outline-primary outline-2 outline-offset-2;
+  }
+
+  /* Khoá cuộn trang phía sau khi menu (dialog) đang mở */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+}
+
+/* Hiệu ứng trượt vào cho menu mobile; tắt khi người dùng chọn giảm chuyển động */
+@media (prefers-reduced-motion: no-preference) {
+  .drawer-right[open] {
+    animation: slide-in-right 0.25s ease-out;
+  }
+  .drawer-right[open]::backdrop {
+    animation: fade-in 0.25s ease-out;
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
