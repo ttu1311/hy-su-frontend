@@ -2,6 +2,8 @@
 
 Website giới thiệu dịch vụ của **một** đơn vị cưới hỏi trọn gói: cổng hoa, bàn thờ gia tiên, trang trí tiệc, tráp lễ, rạp – bàn ghế – âm thanh, xe cưới, chụp ảnh, trang điểm, MC, ban nhạc. Khách xem dịch vụ, bảng giá, album và gửi yêu cầu tư vấn; chủ doanh nghiệp quản lý nội dung trong khu quản trị.
 
+**Bản demo:** https://hy-su-lemon.vercel.app (Vercel, khu quản trị tắt)
+
 > **Đây là bản demo, chỉ có frontend.** Chưa có backend: dữ liệu là dữ liệu mẫu, mọi thay đổi chỉ lưu trong trình duyệt (localStorage), đăng nhập quản trị là giả lập. Xem [Giới hạn đã biết](#giới-hạn-đã-biết).
 
 ## Mục lục
@@ -169,7 +171,7 @@ npm run preview
 
 ## Deploy
 
-Hiện chỉ **chuẩn bị sẵn** cấu hình, chưa deploy. Cả Vercel và Netlify đều miễn phí cho dự án nhỏ.
+Bản demo đang chạy trên Vercel tại **https://hy-su-lemon.vercel.app** (dự án Vercel `hy-su`, deploy bằng Vercel CLI, không đặt biến môi trường nào). Cả Vercel và Netlify đều miễn phí cho dự án nhỏ.
 
 **Vì sao cần file cấu hình?** Đây là SPA (ứng dụng một trang): chỉ có một file `index.html`, React Router đọc đường dẫn rồi hiện trang tương ứng. Khi khách mở thẳng (hoặc F5) `/dich-vu/cong-hoa-tuoi`, hosting đi tìm file `dich-vu/cong-hoa-tuoi` – không có → báo 404. `vercel.json` và `netlify.toml` dặn hosting: đường dẫn nào không phải file có thật thì trả về `index.html`.
 
@@ -182,7 +184,29 @@ Hiện chỉ **chuẩn bị sẵn** cấu hình, chưa deploy. Cả Vercel và N
 npm run lint && npm test && npm run build
 ```
 
-### Deploy lên Vercel
+### Cập nhật bản demo hiện tại (Vercel CLI)
+
+Dự án đã được link với Vercel (thư mục `.vercel/` ở máy, không commit). Bản demo **chưa nối với GitHub**, nên đẩy code lên `main` không tự deploy – phải chạy lệnh:
+
+```bash
+npx vercel login
+```
+
+```bash
+npx vercel
+```
+
+```bash
+npx vercel --prod
+```
+
+- `npx vercel login`: chỉ cần một lần mỗi máy.
+- `npx vercel`: tạo bản xem thử (preview). Địa chỉ preview bị Vercel khoá, chỉ người đã đăng nhập tài khoản Vercel mới mở được.
+- `npx vercel --prod`: đưa lên địa chỉ chính sau khi đã xem thử ổn.
+
+Máy khác chưa có `.vercel/` thì chạy `npx vercel link --project hy-su` trước. Muốn tự deploy mỗi lần đẩy code: vào dự án `hy-su` trên Vercel → **Settings → Git** → nối repo `hy-su-frontend` (phải cấp quyền cho ứng dụng Vercel trên GitHub đọc repo này).
+
+### Deploy lên Vercel (qua giao diện web, dự án mới)
 
 1. Vào https://vercel.com → đăng nhập bằng GitHub.
 2. **Add New… → Project** → chọn repo `hy-su-frontend` → **Import** (lần đầu phải cho Vercel quyền đọc repo).
@@ -325,4 +349,5 @@ Font: **Playfair Display** cho tiêu đề, **Be Vietnam Pro** cho nội dung �
 - [x] **Phase 7b:** form thêm/sửa dịch vụ: giá 5 kiểu (gói thêm/xoá/sắp xếp), upload ảnh có nén, cảnh báo rời trang khi chưa lưu
 - [x] **Phase 8:** quản lý album (thêm/sửa/ẩn/xoá) – dùng chung khung form, ô slug, ô ảnh, danh sách với phần dịch vụ
 - [x] **Phase 9:** hoàn thiện – bật/tắt khu quản trị bằng biến môi trường, SEO cơ bản (meta, Open Graph, icon, robots, sitemap), hiệu năng (font tự lưu, ảnh nhiều cỡ, tách code form tư vấn), bàn phím và tương phản, cấu hình Vercel/Netlify
+- [x] **Deploy demo:** https://hy-su-lemon.vercel.app (Vercel CLI)
 - [ ] **Tiếp theo:** backend (lưu dữ liệu, đăng nhập thật, lưu ảnh), SSR/SSG cho SEO và ảnh xem trước từng trang
