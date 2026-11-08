@@ -1,4 +1,4 @@
-# Hỷ Sự – Dịch vụ cưới hỏi trọn gói (Frontend)
+# Đỉnh Núi – Dịch vụ cưới hỏi trọn gói (Frontend)
 
 Website giới thiệu dịch vụ của **một** đơn vị cưới hỏi trọn gói: cổng hoa, bàn thờ gia tiên, trang trí tiệc, tráp lễ, rạp – bàn ghế – âm thanh, xe cưới, chụp ảnh, trang điểm, MC, ban nhạc. Khách xem dịch vụ, bảng giá, album và gửi yêu cầu tư vấn; chủ doanh nghiệp quản lý nội dung trong khu quản trị.
 
@@ -77,10 +77,10 @@ Rồi mở địa chỉ `Network: http://192.168.x.x:5173` bằng điện thoạ
 
 Đặt trong file `.env.local` ở máy (không commit – xem mẫu `.env.example`) hoặc trong phần **Environment Variables** của Vercel/Netlify.
 
-| Biến                | Mặc định                                                       | Ý nghĩa                                                                                                                                    |
-| ------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| `VITE_ENABLE_ADMIN` | `true` khi `npm run dev`<br>`false` khi `npm run build`        | Có khu quản trị `/quan-tri` hay không                                                                                                      |
-| `SITE_URL`          | Tự lấy từ Vercel/Netlify; không có thì `http://localhost:4173` | Địa chỉ trang sau khi deploy, VD `https://hysu.vn` (không có `/` ở cuối). Dùng cho ảnh xem trước (Open Graph), `sitemap.xml`, `robots.txt` |
+| Biến                | Mặc định                                                       | Ý nghĩa                                                                                                                                       |
+| ------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `VITE_ENABLE_ADMIN` | `true` khi `npm run dev`<br>`false` khi `npm run build`        | Có khu quản trị `/quan-tri` hay không                                                                                                         |
+| `SITE_URL`          | Tự lấy từ Vercel/Netlify; không có thì `http://localhost:4173` | Địa chỉ trang sau khi deploy, VD `https://dinhnui.vn` (không có `/` ở cuối). Dùng cho ảnh xem trước (Open Graph), `sitemap.xml`, `robots.txt` |
 
 ### `VITE_ENABLE_ADMIN` – bật/tắt khu quản trị
 
@@ -212,7 +212,7 @@ Máy khác chưa có `.vercel/` thì chạy `npx vercel link --project hy-su` tr
 2. **Add New… → Project** → chọn repo `hy-su-frontend` → **Import** (lần đầu phải cho Vercel quyền đọc repo).
 3. Vercel tự nhận ra Vite (`vercel.json` đã ghi sẵn lệnh build `npm run build` và thư mục `dist`). Không cần sửa gì.
 4. (Tuỳ chọn) Mở **Environment Variables**:
-   - `SITE_URL` = tên miền riêng nếu có (VD `https://hysu.vn`). Không đặt thì tự dùng `https://<tên-dự-án>.vercel.app`.
+   - `SITE_URL` = tên miền riêng nếu có (VD `https://dinhnui.vn`). Không đặt thì tự dùng `https://<tên-dự-án>.vercel.app`.
    - `VITE_ENABLE_ADMIN` = `true` chỉ khi muốn bản demo có khu quản trị.
 5. Bấm **Deploy**, đợi 1–2 phút → nhận địa chỉ `https://<tên-dự-án>.vercel.app`.
 6. Từ giờ mỗi lần đẩy code lên nhánh `main`, Vercel tự build lại. Đổi biến môi trường thì vào **Deployments → … → Redeploy**.

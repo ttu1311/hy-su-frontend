@@ -1,18 +1,18 @@
 import { describe, expect, it } from 'vitest'
 import { createSession, isSessionValid, SESSION_DURATION_MS, verifyCredentials } from './auth'
 
-const account = { email: 'admin@hysu.example', password: 'mat-khau-dung' }
+const account = { email: 'admin@dinhnui.example', password: 'mat-khau-dung' }
 
 describe('verifyCredentials', () => {
   it('đúng email và mật khẩu', () => {
     expect(
-      verifyCredentials({ email: 'admin@hysu.example', password: 'mat-khau-dung' }, account),
+      verifyCredentials({ email: 'admin@dinhnui.example', password: 'mat-khau-dung' }, account),
     ).toBe(true)
   })
 
   it('email không phân biệt hoa/thường, bỏ khoảng trắng thừa', () => {
     expect(
-      verifyCredentials({ email: '  Admin@HYSU.example ', password: 'mat-khau-dung' }, account),
+      verifyCredentials({ email: '  Admin@DINHNUI.example ', password: 'mat-khau-dung' }, account),
     ).toBe(true)
   })
 
@@ -25,7 +25,7 @@ describe('verifyCredentials', () => {
 
   it('sai email hoặc để trống', () => {
     expect(
-      verifyCredentials({ email: 'khach@hysu.example', password: account.password }, account),
+      verifyCredentials({ email: 'khach@dinhnui.example', password: account.password }, account),
     ).toBe(false)
     expect(verifyCredentials({ email: '', password: account.password }, account)).toBe(false)
   })

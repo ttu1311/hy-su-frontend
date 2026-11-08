@@ -2,7 +2,7 @@
   "name": "wedding-marketplace",
   "private": true,
   "version": "0.0.0",
-  "description": "Hỷ Sự – website dịch vụ cưới hỏi trọn gói (React + TypeScript + Vite)",
+  "description": "Đỉnh Núi – website dịch vụ cưới hỏi trọn gói (React + TypeScript + Vite)",
   "type": "module",
   "engines": {
     "node": ">=22.12"

@@ -6,7 +6,7 @@
  * Khi có backend: xoá file này; việc kiểm tra mật khẩu (đã băm) phải làm trên server.
  */
 export const DEMO_ADMIN_ACCOUNT = {
-  email: 'admin@hysu.example',
-  password: 'hysu-demo-2026',
-  name: 'Chủ cửa hàng Hỷ Sự',
+  email: 'admin@dinhnui.example',
+  password: 'dinhnui-demo-2026',
+  name: 'Chủ cửa hàng Đỉnh Núi',
 } as const
